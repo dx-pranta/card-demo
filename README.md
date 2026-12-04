@@ -14,3 +14,5 @@ npm run build
 From this repository, run `git worktree add --detach ../card-baseline baseline` to prepare a clean live workspace. Run `npm ci` there and start Vite on a separate port with `npm run dev -- --port 5174`. In that worktree, launch `codex`, review the project hook source, and approve project trust and hooks when prompted. Keep the completed checkout open on the default Vite port. Rehearse subagent delegation and confirm that a completed agent produces a local JSONL event before presenting.
 
 [Walkthrough and paste-ready prompts](docs/Walkthrough.md)
+
+[Verification and submission draft](docs/Handover.md)
