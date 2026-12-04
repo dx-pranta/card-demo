@@ -1,22 +1,16 @@
-import { demoCards } from './cards';
+import { useState } from 'react';
+import { CardPanel } from './CardPanel';
+import { createMockCardUpdater, demoCards, type UpdateCard } from './cards';
 
-export function App() {
+export function App({ updateCard }: { updateCard?: UpdateCard }) {
+  const [mockUpdate] = useState(createMockCardUpdater);
   return <>
     <header className="masthead"><div><strong>Sound Bank</strong><span>Simulation</span></div></header>
     <main>
       <h1>Your cards</h1>
-      <p className="intro">View your debit cards and their current status.</p>
+      <p className="intro">View your debit cards and manage their simulated status.</p>
       <div className="wallet">
-        {demoCards.map(card => <article key={card.id} aria-labelledby={card.id}>
-          <div className={'face ' + card.tone} aria-hidden="true">
-            <span>Sound Bank</span><span className="chip" /><span className="digits">•••• {card.lastFour}</span>
-          </div>
-          <div className="details">
-            <h2 id={card.id}>{card.nickname}</h2>
-            <p>Ending in {card.lastFour}</p>
-            <p className="status">{card.status}</p>
-          </div>
-        </article>)}
+        {demoCards.map(card => <CardPanel key={card.id} initialCard={card} updateCard={updateCard ?? mockUpdate} />)}
       </div>
     </main>
   </>;
