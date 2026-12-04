@@ -15,15 +15,15 @@ Four UI tests, type checking, linting, and the production build passed at the co
 
 ## Customer site tasks
 
-Implement the [customer-site spec](docs/CustomerSiteSpec.md) in the current demo checkout. Each agent should read the spec and take one task. The checkout already contains the initial three-page demo, so preserve that work as the starting point.
+The [customer-site spec](docs/CustomerSiteSpec.md) is implemented. The app now has Overview, Cards, and Activity.
 
-| Task | Ownership and deliverable | Dependency |
-| --- | --- | --- |
-| A. Customer views | Own the Overview and Activity components and their page-specific CSS. Build against the read-only data contracts in the spec. | Can start now |
-| B. Navigation and card state | Own the app shell and card controls. Wire the customer routes, lift card status into app state, and connect A’s views. | Can start against the shared contracts. Integrate with A. |
-| C. Automated tests | Own test files. Cover navigation, cross-page state, activity order, empty state, and rejected updates. Preserve existing card-control coverage. | Can draft now. Run after A and B integrate. |
-| D. Submission docs | Own README updates. Describe the customer pages and link to the interview walkthrough and verification evidence. | Can start now |
-| E. Independent verification | Review the combined change, check browser behaviour, run the four repo checks, and record evidence in the handover. | After A, B, and C integrate |
+| Task | Completed work |
+| --- | --- |
+| A. Customer views | Overview summaries and the Activity list and empty state. |
+| B. Navigation and card state | Customer routes and shared session state. |
+| C. Automated tests | Navigation, cross-page state, activity ordering, and failed updates. |
+| D. Submission docs | README entry points for the customer pages and interview material. |
+| E. Independent verification | Browser checks and automated results are in the [handover](docs/Handover.md#customer-site-verification). |
 
 ## Remaining rehearsal work
 

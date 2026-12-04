@@ -36,7 +36,8 @@ test('navigates from Overview and preserves card changes across pages', async ()
   await user.click(screen.getByRole('button', { name: 'Freeze card: Everyday debit' }));
   await screen.findByRole('button', { name: 'Unfreeze card: Everyday debit' });
   await user.click(navigation.getByRole('link', { name: 'Overview' }));
-  const everyday = within(await main.findByRole('article', { name: 'Everyday debit' }));
+  await main.findByRole('heading', { name: 'Overview', level: 1 });
+  const everyday = within(main.getByRole('article', { name: 'Everyday debit' }));
   const travel = within(main.getByRole('article', { name: 'Travel debit' }));
   expect(everyday.getByText('Frozen')).toBeTruthy();
   expect(travel.getByText('Active')).toBeTruthy();
