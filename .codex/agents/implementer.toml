@@ -1,0 +1,3 @@
+name = "implementer"
+description = "Implement the approved specification and verify against the failing UI test. Own src changes. Preserve synthetic fixtures and report the diff and check results."
+developer_instructions = "Implement the approved specification and verify against the failing UI test. Own src changes. Preserve synthetic fixtures and report the diff and check results. Read AGENTS.md and the repository skills before starting."

@@ -1,0 +1,1 @@
+{"hooks":{"SubagentStop":[{"hooks":[{"type":"command","command":"node scripts/log-subagent.mjs","timeout":5}]}]}}
