@@ -26,9 +26,9 @@ Use three customer pages called Overview, Cards, and Activity. Keep the fictiona
 ## Implementation Decisions
 
 - Use the existing hash navigation. The root and `#overview` show Overview, `#cards` shows Cards, and `#activity` shows Activity. Unknown hashes, including `#walkthrough`, fall back to Overview. Indicate the current page, update the document title, and move focus to the destination heading when the page changes.
-- The app owns the current debit-card list and successful activity history. When the updater succeeds, replace the selected card by ID and append the returned snapshot. A failed update leaves both collections intact. Reload restores the synthetic fixtures and clears activity.
-- Keep pending, error, and announcement state with each card control. Keep the controls mounted so in-flight updates can settle across navigation, and hide the Cards view from keyboard and assistive technology on other pages.
-- The secondary-page components are read-only. Overview accepts the current debit-card list and displays a compact summary for each card. Activity accepts successful card snapshots in oldest-first order and displays them newest first with the nickname, ending digits, and change description. Its empty state links to Cards.
+- The debit-card session owns the current cards, per-card update outcomes, and successful activity. A successful update replaces the selected card by ID and records the change together. A failed update preserves card status and activity. Reload restores the synthetic fixtures and clears activity.
+- The session suppresses duplicate updates for the same card and completes pending changes across navigation. Card controls render pending, retry, and announcement feedback while Cards is open.
+- Overview displays the current debit cards. Activity displays successful freeze and unfreeze entries in completion order, newest first, with the nickname, ending digits, and change description. Its empty state links to Cards.
 - Cards retains the freeze and unfreeze controls and the misplaced-card guide. Place the session reset and synthetic-data explanation where customers can find it from Cards and Activity.
 
 ## Testing Decisions

@@ -1,34 +1,13 @@
-import { useRef, useState } from 'react';
-import type { Card, UpdateCard } from './cards';
+import { CardStatusBadge } from './CardStatusBadge';
+import { cardUpdateError, type Card } from './cards';
+import type { SessionCard } from './useCardSession';
 
-export function CardPanel({ card, updateCard, onChange }: {
-  card: Card;
-  updateCard: UpdateCard;
-  onChange: (card: Card) => void;
+export function CardPanel({ entry: { card, update }, onToggle }: {
+  entry: SessionCard;
+  onToggle: (id: Card['id']) => void;
 }) {
-  const [busy, setBusy] = useState(false);
-  const [error, setError] = useState('');
-  const [announcement, setAnnouncement] = useState('');
-  const inFlight = useRef(false);
+  const busy = update === 'pending';
   const action = card.status === 'Active' ? 'Freeze card' : 'Unfreeze card';
-
-  async function toggle() {
-    if (inFlight.current) return;
-    inFlight.current = true;
-    setBusy(true);
-    setError('');
-    setAnnouncement('');
-    try {
-      const updated = await updateCard(card.id, card.status === 'Active' ? 'Frozen' : 'Active');
-      onChange(updated);
-      setAnnouncement(updated.nickname + ' is now ' + updated.status.toLowerCase() + '.');
-    } catch {
-      setError('Could not update ' + card.nickname + '. Try again.');
-    } finally {
-      inFlight.current = false;
-      setBusy(false);
-    }
-  }
 
   return <article aria-labelledby={card.id}>
     <div className={'face ' + card.tone} aria-hidden="true">
@@ -37,12 +16,11 @@ export function CardPanel({ card, updateCard, onChange }: {
     <div className="details">
       <h3 id={card.id}>{card.nickname}</h3>
       <p className="card-number">Ending in {card.lastFour}</p>
-      <p className="status" data-state={card.status}>{card.status}</p>
-      <button type="button" aria-label={action + ': ' + card.nickname} aria-disabled={busy} onClick={toggle}>
+      <CardStatusBadge status={card.status} />
+      <button type="button" aria-label={action + ': ' + card.nickname} aria-disabled={busy} onClick={() => onToggle(card.id)}>
         {busy ? 'Updating…' : action}
       </button>
-      <div className="sr-only" role="status">{announcement}</div>
-      {error && <p className="error" role="alert">{error}</p>}
+      {update === 'failed' && <p className="error">{cardUpdateError(card)}</p>}
     </div>
   </article>;
 }

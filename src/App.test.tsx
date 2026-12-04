@@ -73,3 +73,15 @@ test('falls back to Overview from an old walkthrough link', () => {
   expect(screen.getByRole('heading', { name: 'Overview', level: 1 })).toBeTruthy();
   expect(screen.queryByRole('link', { name: 'Demo walkthrough' })).toBeNull();
 });
+
+test('skips navigation without changing the current page', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+  await user.tab();
+  expect(document.activeElement).toBe(screen.getByRole('link', { name: 'Skip to main content' }));
+  await user.keyboard('{Enter}');
+  expect(document.activeElement).toBe(screen.getByRole('main'));
+  expect(window.location.hash).toBe('#cards');
+  await user.tab();
+  expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Freeze card: Everyday debit' }));
+});

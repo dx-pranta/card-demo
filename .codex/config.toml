@@ -1,0 +1,7 @@
+# Keep routine demo edits in the workspace and ask before sandbox escalation.
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+
+[features]
+# Event handlers are registered separately in .codex/hooks.json.
+hooks = true

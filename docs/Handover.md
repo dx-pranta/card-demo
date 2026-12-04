@@ -38,6 +38,46 @@ The bank, brand standards and card details are fictional. State resets on reload
 - Overview, Cards, and Activity each fit a 390 px viewport without horizontal scrolling.
 - Typecheck, lint, and the production build passed. Live screen-reader output and live Codex hook dispatch remain open rehearsal checks.
 
+## Debit-card session refactor
+
+- The session owns pending updates, card status, and successful activity. The automated retry test finds the card controls again after returning to Cards, where the view is rendered anew.
+- All eight tests, typecheck, lint, and the production build passed. The tests cover a pending change that finishes while Activity is open and a failed update followed by retry.
+- In Orca, Enter froze Everyday debit while Travel debit stayed Active. Focus stayed on the Everyday debit action. Space unfroze it and Activity showed the unfreeze above the freeze. Live screen-reader output remains open.
+
+## Plan audit
+
+- Ran `npm run typecheck`, `npm run lint`, `npm test`, and `npm run build` on the current working tree based on `b55b402`. All checks passed, including nine tests. This evidence includes the working-tree session refactor and accessibility fixes. The tests check the skip link and update announcements in the DOM across navigation.
+- Ran `npm test` on temporary exports of each rehearsal tag using the main checkout's installed dependencies. `baseline` passed one test and `completed` passed four. At `red` the isolation test could not find the Freeze action. At `seeded-defect` the isolation test could not find Active on the second card. Other tests passed at both failing checkpoints.
+- The checkpoint runs verified the saved source. The live delegation sequence, a fresh live hook event, and live screen-reader output remain open.
+
+## Sticky masthead
+
+- In Orca on Cards at 1280 px and 390 px, the Sound Bank masthead stayed at the top while the navigation scrolled offscreen. The skip link and subsequent Tab placed focus on the Everyday debit action below the masthead at both widths.
+- All nine tests, typecheck, lint, and the production build passed.
+
+## React component refactor
+
+- Extracted the Cards page from the app shell and reused the same debit-card status badge on Overview and Cards. The existing rendered-app tests cover status, keyboard operation, and cross-page updates. All nine tests, typecheck, lint, and the production build passed.
+- On the subsequent structure check, the lead reviewed page composition, badge reuse, and session ownership. All 25 tests, typecheck, lint, and build passed in the current working tree. The independent Orca worker opened in a separate terminal tab and was waiting for Codex hook review before receiving its brief.
+- The Orca worker subsequently completed the independent review on `main` at `b55b402` with working-tree changes. It reran all 25 tests, including nine UI tests, plus typecheck, lint and the production build in a temporary output directory. The reviewer found no required fixes. The session is shared across routes, status and activity update together, and both card views use the shared status badge.
+
+## Secret-path hook and ownership guidance
+
+- Synthetic requests confirmed that the guard denies explicit protected paths and permits documented environment templates and ordinary source reads. Patch tests cover protected destinations and Markdown text mentioning a protected path. Invoking the configured command from `src/` resolved the script from the Git root and returned the expected decisions.
+- All 25 tests, typecheck, lint, and the production build passed. Live dispatch of the new hook remains open pending project hook trust in Codex.
+- The root `AGENTS.md` maps React and hook paths to instructions under `.codex/instructions/`.
+
+## Codex configuration
+
+- The project uses workspace-write sandboxing and on-request approvals in `.codex/config.toml`. Existing hook definitions remain in `.codex/hooks.json`.
+- `codex execpolicy check` returned no match for `git status --short`, `prompt` for `git push origin main`, and `forbidden` for the tested force-push prefixes and `sudo`. These were policy checks without command execution.
+- All 25 tests, typecheck, lint, and the production build passed. Activating the project configuration and hooks in a live Codex session still depends on project and hook trust.
+
+## Orca worktree example
+
+- Orca created the `worktree-demo` child worktree from `main`. The worker committed only the quick-check guide as `7d924d8`. The lead reviewed the content and diff, then fast-forwarded `main` to that commit. The existing working-tree edits were preserved.
+- The child worker verified Git whitespace checks. It had no installed development dependencies. The lead ran typecheck, lint, all 25 tests, and the production build on the main checkout before merging the documentation-only commit. `git diff --check` passed after the merge.
+
 ## Submission draft
 
 Hi [name],

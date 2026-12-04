@@ -1,0 +1,24 @@
+# Project command policy for Codex escalation. The examples are checked on load.
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Publishing a branch requires approval for this local demo.",
+    match = ["git push", "git push origin main"],
+    not_match = ["git status --short", "git log -1"],
+)
+
+prefix_rule(
+    pattern = ["git", "push", ["--force", "-f", "--force-with-lease"]],
+    decision = "forbidden",
+    justification = "Use a normal push after reviewing the branch history.",
+    match = ["git push --force origin main", "git push -f origin main", "git push --force-with-lease origin main"],
+    not_match = ["git push origin main"],
+)
+
+prefix_rule(
+    pattern = ["sudo"],
+    decision = "forbidden",
+    justification = "The local demo does not require elevated OS privileges.",
+    match = ["sudo -n true"],
+)

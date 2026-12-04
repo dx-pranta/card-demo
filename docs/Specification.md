@@ -12,4 +12,4 @@ The operator approved simulated status changes only. The prototype leaves paymen
 | AC4 | An update failure preserves status, announces an error, and allows retry. |
 | AC5 | Keyboard controls have unique names and visible focus. A polite region announces successful changes. |
 
-The card view owns per-card operation state. The in-memory service exposes a status update by card ID and provides a controlled failure seam for UI tests. Reload restores the initial fixtures. Each card face is a CSS rendering of the fictional debit card. The wallet uses a two-column desktop grid and stacks at small widths.
+The debit-card session owns per-card operation state. The simulated updater accepts a status update by card ID and provides a controlled failure seam for UI tests. Reload restores the initial fixtures. Each card face is a CSS rendering of the fictional debit card. The wallet uses a two-column desktop grid and stacks at small widths.

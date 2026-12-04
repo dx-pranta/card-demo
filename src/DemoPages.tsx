@@ -1,4 +1,6 @@
+import { CardStatusBadge } from './CardStatusBadge';
 import type { Card } from './cards';
+import type { CardActivity } from './useCardSession';
 
 export function Overview({ cards }: { cards: readonly Card[] }) {
   return (
@@ -13,7 +15,7 @@ export function Overview({ cards }: { cards: readonly Card[] }) {
                 <h3 id={'summary-' + card.id}>{card.nickname}</h3>
                 <p>Ending in {card.lastFour}</p>
               </div>
-              <p className="status" data-state={card.status}>{card.status}</p>
+              <CardStatusBadge status={card.status} />
             </article>
           ))}
         </div>
@@ -26,7 +28,7 @@ export function Overview({ cards }: { cards: readonly Card[] }) {
   );
 }
 
-export function Activity({ entries }: { entries: readonly Card[] }) {
+export function Activity({ entries }: { entries: readonly CardActivity[] }) {
   return (
     <div className="activity-page page-width">
       <section className="activity" aria-labelledby="activity-heading">
@@ -38,12 +40,12 @@ export function Activity({ entries }: { entries: readonly Card[] }) {
           </div>
         ) : (
           <ol reversed>
-            {entries.map((card, index) => (
-              <li key={index}>
-                <span><strong>{card.nickname}</strong><small>Ending in {card.lastFour}</small></span>
-                <span>{card.status === 'Frozen' ? 'Card frozen' : 'Card unfrozen'}</span>
+            {entries.map(entry => (
+              <li key={entry.sequence}>
+                <span><strong>{entry.nickname}</strong><small>Ending in {entry.lastFour}</small></span>
+                <span>{entry.change === 'freeze' ? 'Card frozen' : 'Card unfrozen'}</span>
               </li>
-            )).reverse()}
+            ))}
           </ol>
         )}
         <p className="scope">Card status and activity reset when you reload. This simulation uses sample debit cards.</p>

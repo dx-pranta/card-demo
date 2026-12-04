@@ -1,1 +1,27 @@
-{"hooks":{"SubagentStop":[{"hooks":[{"type":"command","command":"node scripts/log-subagent.mjs","timeout":5}]}]}}
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^(Bash|apply_patch)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"$(git rev-parse --show-toplevel)/scripts/guard-sensitive-files.mjs\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node scripts/log-subagent.mjs",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -13,14 +13,13 @@ export const demoCards: readonly Card[] = [
 
 export type UpdateCard = (id: Card['id'], status: Card['status']) => Promise<Card>;
 
-export function createMockCardUpdater(): UpdateCard {
-  const cards = new Map(demoCards.map(card => [card.id, card]));
-  return async (id, status) => {
-    await new Promise(resolve => setTimeout(resolve, 250));
-    const card = cards.get(id);
-    if (!card) throw new Error('Unknown card');
-    const updated = { ...card, status };
-    cards.set(id, updated);
-    return updated;
-  };
+export const simulateCardUpdate: UpdateCard = async (id, status) => {
+  await new Promise(resolve => setTimeout(resolve, 250));
+  const card = demoCards.find(fixture => fixture.id === id);
+  if (!card) throw new Error('Unknown card');
+  return { ...card, status };
+};
+
+export function cardUpdateError(card: Card) {
+  return `Could not update ${card.nickname}. Try again.`;
 }

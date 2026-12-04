@@ -11,7 +11,7 @@ Deliver a 15-minute Codex walkthrough that takes a mock banking change from anal
 | `seeded-defect` | The same test catches an intentional defect that displays the updated status on both cards. |
 | `completed` | Working feature and recorded verification. |
 
-Four UI tests, type checking, linting, and the production build passed at the completed checkpoint. The hook handler passed a synthetic input check. See [verification evidence and submission draft](docs/Handover.md).
+All four tags were replayed with their own source and the local dependencies. `baseline` and `completed` passed. `red` and `seeded-defect` failed the isolation test for the expected reasons. The hook handler previously passed a synthetic input check. See [checkpoint verification](docs/Handover.md#plan-audit).
 
 ## Customer site tasks
 
@@ -25,11 +25,23 @@ The [customer-site spec](docs/CustomerSiteSpec.md) is implemented. The app now h
 | D. Submission docs | README entry points for the customer pages and interview material. |
 | E. Independent verification | Browser checks and automated results are in the [handover](docs/Handover.md#customer-site-verification). |
 
+The debit-card session refactor, accessibility fixes, and both project skill updates are present in the current working tree. The Sound Bank masthead stays visible on scroll. The current app passed all nine tests, typecheck, lint, and the production build. See [masthead verification](docs/Handover.md#sticky-masthead).
+
+The customer UI now has a dedicated Cards page and one shared status badge for Overview and Cards. See [refactor verification](docs/Handover.md#react-component-refactor).
+
+An independent Orca review found the React structure sufficient for the demo. All 25 tests, typecheck, lint, and the production build passed on the reviewed working tree. See [React refactor verification](docs/Handover.md#react-component-refactor).
+
+The project now has a Codex secret-path guard and path-specific agent instructions. The guard passed synthetic tests. Live dispatch still needs a trusted Codex session. See [hook verification](docs/Handover.md#secret-path-hook-and-ownership-guidance).
+
+Codex workspace settings and command-policy rules are configured for the demo. The walkthrough includes an offline rules check. See [configuration verification](docs/Handover.md#codex-configuration).
+
 ## Remaining rehearsal work
 
-1. Rehearse in a separate baseline worktree using the README. Delegate analysis, stop at the policy question, and record the operator's answer before implementation. The approved decision limits the feature to simulated card status and leaves payment policy open.
-2. Introduce the red test, delegate implementation, and have a reviewer rerun the same test. Rehearse the defect and fix in a separate worktree. Keep the tagged checkpoints available for replay.
-3. Confirm live Codex dispatch of `SubagentStop` and inspect the local metadata-only log. In a browser, check desktop and narrow layouts, keyboard focus, and freeze/unfreeze. Verify status and error announcements with a screen reader. Record observations and gaps in the handover.
-4. Prepare the submission and demo invitation. Sending and scheduling require recipient and meeting details.
+The Orca worktree example is complete. A worker committed the [quick check guide](docs/DemoQuickCheck.md) on `worktree-demo`, and the lead reviewed and fast-forwarded that commit into `main`. See [integration evidence](docs/Handover.md#orca-worktree-example).
+
+1. **Live delegation and human review.** Recreate the separate baseline worktree using the README. The prior rehearsal reached the expected red test, then a Codex usage limit interrupted live delegation. Replay the analyst decision, implementation, independent review, and seeded-defect fix using the walkthrough. The approved scope is simulated card status.
+2. **Live hook dispatch.** Review the hooks in Codex. In a disposable synthetic checkout, confirm that `PreToolUse` blocks a protected path and permits a template. Verify that a real completed Codex subagent produces a new metadata-only `SubagentStop` record.
+3. **Presentation accessibility.** Desktop and narrow layouts and keyboard card controls have browser evidence. Verify successful updates and errors with a live screen reader and record the results.
+4. **Submission and invitation.** A draft exists in [Handover](docs/Handover.md#submission-draft). Finalising it requires the recipient, repository link, and meeting details. Sending and scheduling require authorisation.
 
 See [HANDOFF.md](HANDOFF.md) for role ownership and operating instructions.
