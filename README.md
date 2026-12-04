@@ -1,6 +1,6 @@
 # Sound Bank card freeze demo
 
-A local React and TypeScript simulation for an agentic UI interview. Use Node 20.17 or newer and a local Codex CLI session.
+A local React and TypeScript simulation for an agentic UI interview. Use Node 20.19 or newer and a local Codex CLI session.
 
 ```sh
 npm ci

@@ -10,6 +10,14 @@ Four tests passed. TypeScript, ESLint and the Vite production build passed. The 
 
 The bank, brand standards and card details are fictional. State resets on reload. Payment handling and real issuer policies remain open decisions outside the simulation.
 
+## Latest rehearsal attempt
+
+- In a detached `baseline` worktree, the original test suite passed. After restoring the `red` acceptance test, `npm test -- src/freeze.test.tsx` failed as expected because the named Freeze action is missing.
+- In the completed checkout, `npm run typecheck`, `npm run lint`, `npm test` (4 tests), and `npm run build` passed. `npm audit --omit=dev --audit-level=moderate` found no runtime dependency advisories.
+- A live Codex analyst run could not proceed: the CLI reported that the account had reached its usage limit before returning the delegated analysis. No new hook-dispatch evidence was produced by this attempt.
+- `npm ci` succeeded under Node 20.17.0 but reported that `eslint-visitor-keys` requires Node 20.19.0 or newer, and reported three dependency advisories overall. Use Node 20.19+ for rehearsal; review the development-dependency advisories separately.
+- Still open: replaying delegation and the implementation/fix sequence, confirming a new live hook event, and observing desktop/narrow browser behavior and screen-reader output.
+
 ## Submission draft
 
 Hi [name],
