@@ -1,8 +1,11 @@
 import { useRef, useState } from 'react';
 import type { Card, UpdateCard } from './cards';
 
-export function CardPanel({ initialCard, updateCard }: { initialCard: Card; updateCard: UpdateCard }) {
-  const [card, setCard] = useState(initialCard);
+export function CardPanel({ card, updateCard, onChange }: {
+  card: Card;
+  updateCard: UpdateCard;
+  onChange: (card: Card) => void;
+}) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [announcement, setAnnouncement] = useState('');
@@ -17,7 +20,7 @@ export function CardPanel({ initialCard, updateCard }: { initialCard: Card; upda
     setAnnouncement('');
     try {
       const updated = await updateCard(card.id, card.status === 'Active' ? 'Frozen' : 'Active');
-      setCard(updated);
+      onChange(updated);
       setAnnouncement(updated.nickname + ' is now ' + updated.status.toLowerCase() + '.');
     } catch {
       setError('Could not update ' + card.nickname + '. Try again.');
@@ -32,9 +35,9 @@ export function CardPanel({ initialCard, updateCard }: { initialCard: Card; upda
       <span>Sound Bank</span><span className="chip" /><span className="digits">•••• {card.lastFour}</span>
     </div>
     <div className="details">
-      <h2 id={card.id}>{card.nickname}</h2>
-      <p>Ending in {card.lastFour}</p>
-      <p className="status">{card.status}</p>
+      <h3 id={card.id}>{card.nickname}</h3>
+      <p className="card-number">Ending in {card.lastFour}</p>
+      <p className="status" data-state={card.status}>{card.status}</p>
       <button type="button" aria-label={action + ': ' + card.nickname} aria-disabled={busy} onClick={toggle}>
         {busy ? 'Updating…' : action}
       </button>

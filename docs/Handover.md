@@ -18,6 +18,26 @@ The bank, brand standards and card details are fictional. State resets on reload
 - `npm ci` succeeded under Node 20.17.0 but reported that `eslint-visitor-keys` requires Node 20.19.0 or newer, and reported three dependency advisories overall. Use Node 20.19+ for rehearsal; review the development-dependency advisories separately.
 - Still open: replaying delegation and the implementation/fix sequence, confirming a new live hook event, and observing desktop/narrow browser behavior and screen-reader output.
 
+## Card management refresh
+
+- At 1280 px in Orca, Tab focused the Everyday debit action with a visible outline. Enter froze that card while Travel debit stayed Active. Focus stayed on the Everyday debit action and Space unfroze it. Session activity showed both successful updates, newest first.
+- At 390 px, the cards stacked in one column and the page had no horizontal overflow.
+- Four tests passed. The keyboard test checks activity order and the retry test checks that a failed update produces no activity entry. Typecheck, lint and the production build passed.
+- Screen-reader announcements and the live Codex hook still need verification.
+
+## Initial demo navigation
+
+- The app opens on Overview and links to Card management and Demo walkthrough. Browser Back returned from the walkthrough to Card management with Everyday debit still Frozen, Travel debit still Active and the activity entry visible.
+- At 390 px, the walkthrough had no horizontal overflow. Navigation moved focus to the destination heading.
+- Five tests passed, including navigation and session-state coverage. Typecheck, lint and the production build passed.
+
+## Customer site verification
+
+- The direct Activity test failed before wiring the new routes because the app fell back to Overview. The integrated suite passed all eight tests, covering card isolation, keyboard operation, navigation, activity ordering, failed updates and retry, and an update that completes while Activity is open.
+- In Orca at 1280 px, navigation focused the Cards heading. Tab and Enter froze Everyday debit, Activity showed the successful change, and Browser Back returned to Cards with Everyday debit Frozen and Travel debit Active.
+- Overview, Cards, and Activity each fit a 390 px viewport without horizontal scrolling.
+- Typecheck, lint, and the production build passed. Live screen-reader output and live Codex hook dispatch remain open rehearsal checks.
+
 ## Submission draft
 
 Hi [name],
