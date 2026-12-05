@@ -61,7 +61,7 @@ The Matt Pocock skills use [GitHub Issues](docs/agents/issue-tracker.md) and the
 
 [Issue #3](https://github.com/dx-pranta/card-demo/issues/3) is integrated and verified on `feature/add-filter`. [Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is integrated and verified on `feature/add-filter`. See [live-update verification](docs/Handover.md#live-updates-under-an-active-activity-filter). See [Activity filter verification](docs/Handover.md#activity-filter-verification).
 
-The [customer interface review fixes](docs/Handover.md#customer-interface-review-fixes) passed the handover suite on the React layout worktree and await integration review.
+[Ticket #6](https://github.com/dx-pranta/card-demo/issues/6) is implemented on `dx-pranta/react-layout-6`. Commit `1e2f6b5` separates the three route pages and groups the card components. Follow-up `5a20878` addresses the interface review. Both passed technical review and await integration approval. See [verification for ticket #6](docs/Handover.md#ticket-6-react-pages-and-components).
 
 ## Remaining rehearsal work
 

@@ -155,6 +155,10 @@ Typecheck, lint, the 11 focused tests, all 27 Vitest tests, and the production b
 
 After operator approval, the lead fast-forwarded `feature/add-filter` to `2228aaa`. Typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium smoke tests passed on the target branch. Orca removed the clean ticket worktree and retained its branch.
 
+### Ticket 6 React pages and components
+
+Reviewed `99a7630..5a20878` on `dx-pranta/react-layout-6`. Commit `1e2f6b5` gives Overview, Cards, and Activity their own page modules, moves CardPanel and the shared CardStatusBadge into the components directory, and updates the README links. The 11 targeted rendered-app tests passed at that commit. The independent spec review found that both commits meet ticket #6 and the approved follow-up. The standards review identified a missing ticket status in the plan, now recorded there.
+
 ### Customer interface review fixes
 
 On the react-layout-6 worktree, the follow-up to `1e2f6b5` gives the unstyled Activity history an explicit list role, marks the card-face brand as non-translatable, and applies the existing touch styles to both the Activity radio and its label. Typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium journeys passed. Live Safari VoiceOver list announcements and physical-device tap feedback remain unverified.
