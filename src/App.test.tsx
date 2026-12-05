@@ -17,8 +17,12 @@ test('opens the customer activity page directly', () => {
   window.history.replaceState(null, '', '#activity');
   render(<App />);
   expect(screen.getByRole('heading', { name: 'Activity', level: 1 })).toBeTruthy();
-  expect(within(screen.getByRole('region', { name: 'Session activity' })).queryByRole('listitem')).toBeNull();
-  expect(within(screen.getByRole('main')).getByRole('link', { name: 'Manage cards' })).toBeTruthy();
+  const activity = within(screen.getByRole('region', { name: 'Session activity' }));
+  expect(activity.queryByRole('listitem')).toBeNull();
+  expect(activity.getByRole('radio', { name: 'All changes', checked: true })).toBeTruthy();
+  expect(activity.getAllByRole('radio')).toHaveLength(3);
+  expect(activity.getByText('Successful freeze and unfreeze changes will appear here.')).toBeTruthy();
+  expect(activity.getByRole('link', { name: 'Manage cards' })).toBeTruthy();
 });
 
 test('navigates from Overview and preserves card changes across pages', async () => {
@@ -84,4 +88,56 @@ test('skips navigation without changing the current page', async () => {
   expect(window.location.hash).toBe('#cards');
   await user.tab();
   expect(document.activeElement).toBe(screen.getByRole('button', { name: 'Freeze card: Everyday debit' }));
+});
+
+test('filters session activity by change type across both cards', async () => {
+  const user = userEvent.setup();
+  const { unmount } = render(<App />);
+
+  await user.click(screen.getByRole('button', { name: 'Freeze card: Everyday debit' }));
+  await screen.findByRole('button', { name: 'Unfreeze card: Everyday debit' });
+  await user.click(screen.getByRole('button', { name: 'Freeze card: Travel debit' }));
+  await screen.findByRole('button', { name: 'Unfreeze card: Travel debit' });
+  await user.click(screen.getByRole('link', { name: 'Activity' }));
+
+  const activity = within(await screen.findByRole('region', { name: 'Session activity' }));
+  const filters = within(activity.getByRole('group', { name: 'Filter by change' }));
+  const allChanges = filters.getByRole('radio', { name: 'All changes', checked: true });
+  await user.tab();
+  expect(document.activeElement).toBe(allChanges);
+  await user.click(filters.getByRole('radio', { name: 'Frozen' }));
+  expect(document.activeElement).toBe(filters.getByRole('radio', { name: 'Frozen', checked: true }));
+
+  const [travel, everyday] = activity.getAllByRole('listitem');
+  expect(within(travel).getByText('Travel debit')).toBeTruthy();
+  expect(within(travel).getByText('Ending in 7316')).toBeTruthy();
+  expect(within(everyday).getByText('Everyday debit')).toBeTruthy();
+  expect(within(everyday).getByText('Ending in 2048')).toBeTruthy();
+  expect(activity.getAllByText('Card frozen')).toHaveLength(2);
+
+  await user.click(filters.getByRole('radio', { name: 'Unfrozen' }));
+  expect(activity.getByText('No unfreeze changes this session')).toBeTruthy();
+
+  await user.click(screen.getByRole('link', { name: 'Cards' }));
+  await user.click(await screen.findByRole('button', { name: 'Unfreeze card: Everyday debit' }));
+  await screen.findByRole('button', { name: 'Freeze card: Everyday debit' });
+  await user.click(screen.getByRole('link', { name: 'Activity' }));
+
+  const reopenedActivity = within(await screen.findByRole('region', { name: 'Session activity' }));
+  expect(reopenedActivity.getByRole('radio', { name: 'All changes', checked: true })).toBeTruthy();
+  expect(reopenedActivity.getAllByRole('listitem')).toHaveLength(3);
+  await user.click(reopenedActivity.getByRole('radio', { name: 'Unfrozen' }));
+  const unfreeze = within(reopenedActivity.getByRole('listitem'));
+  expect(unfreeze.getByText('Everyday debit')).toBeTruthy();
+  expect(unfreeze.getByText('Card unfrozen')).toBeTruthy();
+  await user.click(reopenedActivity.getByRole('radio', { name: 'Frozen' }));
+  expect(reopenedActivity.getAllByRole('listitem')).toHaveLength(2);
+  expect(reopenedActivity.getByText('Everyday debit')).toBeTruthy();
+  await user.click(reopenedActivity.getByRole('radio', { name: 'All changes' }));
+  expect(reopenedActivity.getAllByRole('listitem')).toHaveLength(3);
+
+  await user.click(reopenedActivity.getByRole('radio', { name: 'Frozen' }));
+  unmount();
+  render(<App />);
+  expect(screen.getByRole('radio', { name: 'All changes', checked: true })).toBeTruthy();
 });
