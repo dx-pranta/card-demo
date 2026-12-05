@@ -59,7 +59,7 @@ The Matt Pocock skills use [GitHub Issues](docs/agents/issue-tracker.md) and the
 
 ## Activity filters
 
-[Issue #3](https://github.com/dx-pranta/card-demo/issues/3) is integrated and verified on `feature/add-filter`. [Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is ready to start. See [Activity filter verification](docs/Handover.md#activity-filter-verification).
+[Issue #3](https://github.com/dx-pranta/card-demo/issues/3) is integrated and verified on `feature/add-filter`. [Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is verified on `ticket/4-activity-live` and awaits operator approval to integrate. See [live-update verification](docs/Handover.md#live-updates-under-an-active-activity-filter). See [Activity filter verification](docs/Handover.md#activity-filter-verification).
 
 ## Remaining rehearsal work
 
