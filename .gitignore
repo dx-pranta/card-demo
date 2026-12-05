@@ -7,3 +7,6 @@ dist/
 !.env.example
 !.env.sample
 !.env.template
+
+/test-results/
+/playwright-report/
