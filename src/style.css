@@ -204,6 +204,10 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
   .wallet { grid-template-columns: minmax(0, 1fr); }
 }
 
+@media (max-width: 24.375rem) {
+  .activity-filter-options { max-width: 16rem; }
+}
+
 .site-nav { background: #fff; }
 .site-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.2rem; list-style: none; margin-block: 0; padding: 0; }
 .site-nav a {
