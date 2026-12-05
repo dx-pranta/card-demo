@@ -55,14 +55,12 @@ test.each([
   finishUpdate();
   expect((await screen.findByText('Everyday debit is now frozen.')).getAttribute('role')).toBe('status');
   expect(activity.getByRole('radio', { name: filter, checked: true })).toBeTruthy();
-  if (matches) {
-    expect(within(activity.getByRole('listitem')).getByText('Card frozen')).toBeTruthy();
-  } else {
+  if (!matches) {
     expect(activity.getByText('No unfreeze changes this session')).toBeTruthy();
     expect(activity.queryByRole('listitem')).toBeNull();
     await user.click(activity.getByRole('radio', { name: 'All changes' }));
-    expect(within(activity.getByRole('listitem')).getByText('Card frozen')).toBeTruthy();
   }
+  expect(within(activity.getByRole('listitem')).getByText('Card frozen')).toBeTruthy();
 
   await user.click(navigation.getByRole('link', { name: 'Cards' }));
   expect(await screen.findByRole('button', { name: 'Unfreeze card: Everyday debit' })).toBeTruthy();
