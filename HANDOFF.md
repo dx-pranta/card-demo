@@ -12,6 +12,14 @@ Skills guide the steps. Select a local Codex role explicitly when delegating par
 4. **`implement`**. Use `implementer` for an approved app slice and `e2e_tester` when a slice needs browser coverage. The skill includes a commit and follow-up code review. When delegating only a scoped change, specify whether the worker should commit or return a diff for integration. Use `implement-spec` when coordinating implementation across the whole spec.
 5. **`code-review`**. Review the change against its base and originating spec. Use independent standards and spec reviewers as directed by the skill. Assign the local `reviewer` a clearly scoped review and add design or security review when the change calls for it. The lead integrates fixes, reruns checks, and records evidence.
 
+## Worktree workflow
+
+1. **Start.** Give each approved, unblocked implementation ticket its own branch and Orca worktree from the intended target branch. Run independent tickets in parallel with one implementation owner per worktree and clear file ownership. Start dependent tickets after their prerequisites are integrated.
+2. **Ready for operator review.** Each worker commits its scoped changes and reports the ticket, branch, commit, and check results. The lead reviews the diff against the acceptance criteria, resolves findings, and presents the commit, verification results, and any open issues to the operator. Keep the worktree available while awaiting approval or requested revisions.
+3. **Done.** After the operator approves integration, the lead integrates the reviewed changes and reruns the relevant checks on the target branch. Confirm all worker commits are accounted for on the target, including equivalent changes if commits were cherry-picked or squashed, and that the worker worktree is clean. Remove the worktree through Orca without forcing removal. Keep the branch unless branch deletion was separately requested. Report the integrated commit and cleanup result.
+
+Keep the worktree open if integration or verification fails, the worktree has pending changes, or Orca cannot safely remove it. Report the blocker and leave the work available for follow-up. Cleanup belongs to the lead after integration verification.
+
 ## Local Codex roles
 
 Choose the declared role name from `.codex/agents/` in the worker's checkout. In an Orca worker tab, explicitly ask the worker to select that role. Ask it to report the role it loaded, its scope, and its evidence. If the role is unavailable, report that in the handoff.
