@@ -136,3 +136,11 @@ Verified that GitHub Issues is enabled for `dx-pranta/card-demo` and that all fi
 ## Core role definitions
 
 Verified that analyst, implementer, and reviewer parse as TOML and retain inherited model settings. Typecheck, lint, all 25 Vitest tests, and build passed. A live rehearsal of all three revised roles remains open.
+
+## Activity filter verification
+
+[Issue #3](https://github.com/dx-pranta/card-demo/issues/3) was implemented in the Orca worktree `activity-filter-3` on `ticket/3-activity-filter`. The worker's app and test commit is `11add2f`. The focused App test initially failed because the filter group was missing, then all 10 App tests passed.
+
+On the ticket worktree with the glossary and customer-site spec changes present, `npm run typecheck`, `npm run lint`, `npm test` (26 tests), and `npm run build` passed. In Chromium at 1440 px and 390 px, open Activity, follow Manage cards, freeze Everyday debit, then reopen Activity. Tab to All changes and use Right Arrow to select Frozen and then Unfrozen. The focus outline was visible, the freeze appeared under Frozen, the no-matches message appeared under Unfrozen, and the page fit the viewport.
+
+Integration awaits operator approval. The pending-update scenario belongs to [issue #4](https://github.com/dx-pranta/card-demo/issues/4). Live screen-reader speech was not checked.

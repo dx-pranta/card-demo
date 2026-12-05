@@ -7,3 +7,5 @@
 **Unfreeze** — Return one frozen card to Active.
 
 **Debit-card session** — The current card statuses, updates in progress, and successful freeze or unfreeze activity for one visit. Navigation preserves the session. Reload starts a new one.
+
+**Activity entry** — A record of a successful freeze or unfreeze during the current debit-card session.
