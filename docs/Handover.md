@@ -149,6 +149,8 @@ Independent standards and spec reviews found no blocking issues. The review note
 
 ### Live updates under an active Activity filter
 
-[Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is ready for operator review in Orca worktree `activity-filter-4` on `ticket/4-activity-live`. Test commit `fbe72ab` exercises the rendered app with a deferred card updater. A pending freeze appears under Frozen as soon as it succeeds. Under Unfrozen, it stays hidden until All changes is selected. A rejected update adds no entry under Frozen or All changes. The tests passed against the existing app.
+[Issue #4](https://github.com/dx-pranta/card-demo/issues/4) was verified in Orca worktree `activity-filter-4` on `ticket/4-activity-live`. Test commit `fbe72ab` exercises the rendered app with a deferred card updater. A pending freeze appears under Frozen as soon as it succeeds. Under Unfrozen, it stays hidden until All changes is selected. A rejected update adds no entry under Frozen or All changes. The tests passed against the existing app.
 
 Typecheck, lint, the 11 focused tests, all 27 Vitest tests, and the production build passed on the ticket worktree. An independent Chromium 159 review used the unchanged app at base `63dfefe`. At 1440×900 and 390×844, freeze and unfreeze Everyday debit, open Activity, Tab into the radio group, and cycle through options with the arrow keys. Focus and selection moved together, the results updated, and Tab left the group. The focus outline was visible and the page fit both viewports. Live screen-reader output and other browser engines were not checked.
+
+After operator approval, the lead fast-forwarded `feature/add-filter` to `2228aaa`. Typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium smoke tests passed on the target branch. Orca removed the clean ticket worktree and retained its branch.
