@@ -35,7 +35,10 @@ test('uses the keyboard to freeze and unfreeze while retaining focus', async () 
   expect(document.activeElement).toBe(action);
 });
 
-test('records a pending card update after navigating away', async () => {
+test.each([
+  { filter: 'Frozen', matches: true },
+  { filter: 'Unfrozen', matches: false },
+])('records a pending freeze while Activity shows $filter', async ({ filter, matches }) => {
   const user = userEvent.setup();
   let finishUpdate = () => {};
   render(<App updateCard={(id, status) => new Promise(resolve => {
@@ -46,10 +49,20 @@ test('records a pending card update after navigating away', async () => {
   const navigation = within(screen.getByRole('navigation'));
   await user.click(navigation.getByRole('link', { name: 'Activity' }));
   const activity = within(await screen.findByRole('region', { name: 'Session activity' }));
+  await user.click(activity.getByRole('radio', { name: filter }));
   expect(activity.queryByRole('listitem')).toBeNull();
+
   finishUpdate();
-  expect(await activity.findByText('Card frozen')).toBeTruthy();
   expect((await screen.findByText('Everyday debit is now frozen.')).getAttribute('role')).toBe('status');
+  expect(activity.getByRole('radio', { name: filter, checked: true })).toBeTruthy();
+  if (matches) {
+    expect(within(activity.getByRole('listitem')).getByText('Card frozen')).toBeTruthy();
+  } else {
+    expect(activity.getByText('No unfreeze changes this session')).toBeTruthy();
+    expect(activity.queryByRole('listitem')).toBeNull();
+    await user.click(activity.getByRole('radio', { name: 'All changes' }));
+    expect(within(activity.getByRole('listitem')).getByText('Card frozen')).toBeTruthy();
+  }
 
   await user.click(navigation.getByRole('link', { name: 'Cards' }));
   expect(await screen.findByRole('button', { name: 'Unfreeze card: Everyday debit' })).toBeTruthy();
@@ -81,8 +94,12 @@ test('ignores repeated activation while pending and allows retry after failure',
   const navigation = within(screen.getByRole('navigation'));
   await user.click(navigation.getByRole('link', { name: 'Activity' }));
   const activity = within(await screen.findByRole('region', { name: 'Session activity' }));
+  await user.click(activity.getByRole('radio', { name: 'Frozen' }));
   rejectUpdate(new Error('Simulated failure'));
   expect((await screen.findByText('Could not update Everyday debit. Try again.')).getAttribute('role')).toBe('alert');
+  expect(activity.getByRole('radio', { name: 'Frozen', checked: true })).toBeTruthy();
+  expect(activity.queryByRole('listitem')).toBeNull();
+  await user.click(activity.getByRole('radio', { name: 'All changes' }));
   expect(activity.queryByRole('listitem')).toBeNull();
   await user.click(navigation.getByRole('link', { name: 'Cards' }));
   const reopenedCard = within(await screen.findByRole('article', { name: 'Everyday debit' }));
