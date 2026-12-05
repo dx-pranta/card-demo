@@ -72,7 +72,12 @@ test('ignores repeated activation while pending and allows retry after failure',
   await user.tab();
   await user.keyboard('{Enter}{Enter}');
   expect(calls).toBe(1);
-  expect(everyday.getByRole('button').getAttribute('aria-disabled')).toBe('true');
+  const pendingAction = everyday.getByRole('button', { name: 'Freeze card: Everyday debit' });
+  expect(pendingAction.textContent).toBe('Freeze card');
+  expect(document.activeElement).toBe(pendingAction);
+  expect(pendingAction.getAttribute('aria-disabled')).toBe('true');
+  expect(everyday.getByText('Updating…')).toBeTruthy();
+  expect(screen.getByText('Updating Everyday debit…').getAttribute('role')).toBe('status');
   const navigation = within(screen.getByRole('navigation'));
   await user.click(navigation.getByRole('link', { name: 'Activity' }));
   const activity = within(await screen.findByRole('region', { name: 'Session activity' }));

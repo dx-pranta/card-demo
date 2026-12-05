@@ -18,8 +18,9 @@ export function CardPanel({ entry: { card, update }, onToggle }: {
       <p className="card-number">Ending in {card.lastFour}</p>
       <CardStatusBadge status={card.status} />
       <button type="button" aria-label={action + ': ' + card.nickname} aria-disabled={busy} onClick={() => onToggle(card.id)}>
-        {busy ? 'Updating…' : action}
+        {action}
       </button>
+      {busy && <p className="update-progress" aria-hidden="true">Updating…</p>}
       {update === 'failed' && <p className="error">{cardUpdateError(card)}</p>}
     </div>
   </article>;

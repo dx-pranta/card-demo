@@ -156,7 +156,8 @@ button {
 button:hover { background: #254763; }
 button[aria-disabled="true"] { opacity: .72; cursor: wait; }
 :focus-visible { outline: 3px solid #315ed0; outline-offset: 4px; }
-.error { grid-column: 1 / -1; color: #8a2025; margin: .5rem 0 0; }
+.update-progress, .error { grid-column: 1 / -1; margin: .5rem 0 0; }
+.error { color: #8a2025; }
 
 .workspace aside { grid-column: 2; grid-row: 1; background: #fff; border-top: 4px solid var(--teal); padding: 1.15rem; }
 aside .section-heading { font-size: 1.4rem; }
@@ -197,12 +198,13 @@ footer { border-top: 1px solid var(--line); color: var(--muted); padding-block: 
 .site-nav a {
   display: block;
   border-bottom: 3px solid transparent;
-  padding: .65rem 0;
+  padding: .65rem .375rem;
   color: var(--navy);
   text-decoration: none;
   font-size: .9rem;
   font-weight: 650;
 }
+.site-nav a:focus-visible { outline-offset: -3px; }
 .site-nav a:hover { text-decoration: underline; }
 .site-nav a[aria-current="page"] { border-color: var(--teal); color: #20564d; }
 .hero h1:focus { outline-color: var(--gold); }
