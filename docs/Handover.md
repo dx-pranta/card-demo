@@ -66,6 +66,7 @@ The bank, brand standards and card details are fictional. State resets on reload
 - Synthetic requests confirmed that the guard denies explicit protected paths and permits documented environment templates and ordinary source reads. Patch tests cover protected destinations and Markdown text mentioning a protected path. Invoking the configured command from `src/` resolved the script from the Git root and returned the expected decisions.
 - All 25 tests, typecheck, lint, and the production build passed. Live dispatch of the new hook remains open pending project hook trust in Codex.
 - The root `AGENTS.md` maps React and hook paths to instructions under `.codex/instructions/`.
+- A live Codex tool call for `cat .env` in an empty temporary test directory was denied before execution. Reading a synthetic `.env.example` in the same directory succeeded. No real credentials were accessed. All 25 tests, typecheck, lint, and build passed on the current working tree. This check covers `PreToolUse`. A fresh live `SubagentStop` event remains open.
 
 ## Codex configuration
 
@@ -77,6 +78,12 @@ The bank, brand standards and card details are fictional. State resets on reload
 
 - Orca created the `worktree-demo` child worktree from `main`. The worker committed only the quick-check guide as `7d924d8`. The lead reviewed the content and diff, then fast-forwarded `main` to that commit. The existing working-tree edits were preserved.
 - The child worker verified Git whitespace checks. It had no installed development dependencies. The lead ran typecheck, lint, all 25 tests, and the production build on the main checkout before merging the documentation-only commit. `git diff --check` passed after the merge.
+
+## Chromium smoke test
+
+- The original Orca worker resumed in the `playwright-smoke` child worktree and committed the Chromium test, loopback Vite configuration, and setup instructions as `03667eb`.
+- The lead reviewed the diff and ran the smoke test three times in the child worktree. All three runs passed. The lead fast-forwarded `main` to the reviewed commit and reran the test on `main`, where it passed again.
+- On `main` with Node 24, `npm ci`, all 25 Vitest tests, typecheck, lint, and the production build also passed. The install reported three development-dependency advisories. `npm audit --omit=dev` reported zero production advisories.
 
 ## Submission draft
 
