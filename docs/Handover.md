@@ -81,6 +81,9 @@ The bank, brand standards and card details are fictional. State resets on reload
 
 ## Chromium smoke test
 
+- Added browser coverage for keyboard unfreeze and newest-first activity, plus session reset on reload. All three Chromium tests passed on the current working tree with Node 24. All 25 Vitest tests, typecheck, lint, and the production build passed.
+- Added the project-scoped `e2e_tester` definition. All installed project and user agent definitions passed TOML parsing and required-field checks.
+
 - The original Orca worker resumed in the `playwright-smoke` child worktree and committed the Chromium test, loopback Vite configuration, and setup instructions as `03667eb`.
 - The lead reviewed the diff and ran the smoke test three times in the child worktree. All three runs passed. The lead fast-forwarded `main` to the reviewed commit and reran the test on `main`, where it passed again.
 - On `main` with Node 24, `npm ci`, all 25 Vitest tests, typecheck, lint, and the production build also passed. The install reported three development-dependency advisories. `npm audit --omit=dev` reported zero production advisories.
@@ -95,3 +98,41 @@ Could we meet for 15 minutes on [date and time, with time zone]? I’ll show the
 
 Thanks,  
 [Your name]
+
+## Defensive security audit
+
+An Orca worker loaded the project `security_auditor` role and reviewed checkout `2e0fc71` with working-tree changes. It found no high-confidence application vulnerability in the local synthetic React demo. The review covered rendering, session state, browser storage, external requests, development server binding, selected secret indicators in the current checkout, and Codex hook and rule behavior.
+
+- `npm audit --json` returned two critical package entries (Vitest 3.2.7 and its transitive tinypool 1.1.1) and one moderate entry (@vitest/mocker 3.2.7). `npm audit --omit=dev` returned zero known vulnerabilities. Upgrade Vitest to a compatible patched release, regenerate the lockfile, and rerun both audits and the regression checks.
+- Typecheck, lint, all 25 Vitest tests, the production build, and all three Chromium tests passed. The Vitest run included 16 synthetic guard tests.
+- Offline command-rule checks and a synthetic SubagentStop logger check passed. The auditor observed two low-severity tooling limitations. The secret-path guard can block benign shell commands based on filename text, and the force-push rule covers configured command prefixes. Live SubagentStop delivery, remote settings, and secret scanning of Git history remain outside this evidence.
+
+### Development dependency remediation
+
+The Orca worker upgraded Vitest to 4.1.12 and regenerated the lockfile in the separate vitest-security-update worktree. The lead reviewed the two-file commit and fast-forwarded local main to `2d6a06d`. On Node 24.14.0, `npm ci` installed 208 packages. The full and production-only npm audits against the public npm registry returned zero known vulnerabilities. The resolved toolchain uses Vitest and @vitest/mocker 4.1.12, retains Vite 6.4.6, and drops tinypool.
+
+Typecheck, lint, all 25 Vitest tests, the production build, and all three Chromium tests passed on the integrated checkout. Lint passed when rerun after Playwright finished writing its output directory.
+
+## Design system review
+
+The project design_system role reviewed Overview, Cards and Activity on checkout `2d6a06d` with working changes. All pages fit at 1440×900, 390×844 and 320×568 in Chromium. Sampled status, error and muted text contrast ranged from 6.90:1 to 9.08:1. The keyboard flow retained focus, and a synthetic failure kept both statuses and the activity list intact before a successful retry.
+
+- Medium priority. While the card action is pending, its visible label switches to “Updating…” while its accessible name retains the previous action. Keep the visible label and accessible name aligned.
+- Low priority. At 390×640, reloading Overview and tabbing twice shows only the sides of the first navigation link focus ring. Use an inset outline or give the ring enough space.
+- Low priority usability observation. The masthead stays pinned, while destination links scroll out of view on Cards. A compact sticky navigation row and tighter Cards hero spacing are optional improvements.
+
+Typecheck, lint, 25 Vitest tests, the production build and three Chromium tests passed. Live screen-reader speech, voice control and other browser engines remain unverified. The review made no UI changes.
+
+### Design review fixes
+
+The Orca worker committed the stable pending button label, separate progress text, and inset navigation focus outline at `3fe7baf`. The independent review found no issues in the diff and passed all four focused card tests. The implementation worker checked keyboard behavior in Chromium at 390×640 and 1440×900.
+
+The lead cherry-picked the fix onto local main at `3506617` to retain the Vitest upgrade. Typecheck, lint, all 25 Vitest tests, the production build, and all three Chromium tests passed on the integrated checkout. Live screen-reader speech remains unverified.
+
+## Issue tracker setup
+
+Verified that GitHub Issues is enabled for `dx-pranta/card-demo` and that all five configured triage labels exist. Added the tracker, label mapping, and single-context domain guidance and linked them from `AGENTS.md`. Typecheck, lint, 25 Vitest tests, and the production build passed.
+
+## Core role definitions
+
+Verified that analyst, implementer, and reviewer parse as TOML and retain inherited model settings. Typecheck, lint, all 25 Vitest tests, and build passed. A live rehearsal of all three revised roles remains open.

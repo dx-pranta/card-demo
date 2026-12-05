@@ -37,15 +37,35 @@ Codex workspace settings and command-policy rules are configured for the demo. T
 
 ## Chromium smoke test
 
-The Chromium Playwright smoke test is merged into `main` at `03667eb`. It covers Overview → Cards → Activity, keyboard freeze, card isolation, and retained focus. Run it separately from Vitest with `npm run test:e2e`. See [Playwright verification](docs/Handover.md#chromium-smoke-test).
+The Chromium Playwright suite covers Overview → Cards → Activity, independent card status, retained keyboard focus through freeze and unfreeze, newest-first activity, and session reset on reload. The project `e2e_tester` role owns browser-test work within its assigned scope. Run the three browser tests separately from Vitest with `npm run test:e2e`. See [Playwright verification](docs/Handover.md#chromium-smoke-test).
+
+## Agent definitions to revisit
+
+The three core project roles now document their workflow and expected handoff. See [role verification](docs/Handover.md#core-role-definitions).
+
+The project has a concise `e2e_tester` under `.codex/agents/`. The global agents directory has concise `debug_detective` and `research_agent` definitions. Global `frontend_developer` still pins `gpt-6.2-sol` at medium effort and its sandbox and browser guidance were cleaned up. The project `analyst`, `implementer`, and `reviewer` already inherit model settings.
+
+The operator found the three new definitions too far removed from the [upstream catalog](https://github.com/proflead/codex-agents-library/tree/ab1fbbbf45a578b736b83bcd45dbb82bf6b06aaf/.codex/agents). The proposed follow-up, pending direction, is to rebuild them from the upstream TOML files while preserving useful workflows, guidelines, and examples. Remove the older model and effort pins and the per-agent sandbox setting, and tailor only the project E2E role to the local Chromium suite and synthetic fixtures. Keep `e2e_tester` in the project and the other two global.
+
+The expanded three-test Chromium suite and new project agent are still working-tree changes. All three Chromium tests, 25 Vitest tests, typecheck, lint, and build passed after the coverage expansion.
+
+## Security audit follow-up
+
+The independent security audit found no high-confidence application vulnerability. The Vitest upgrade to 4.1.12 was integrated into local `main` at `2d6a06d`. Both npm audits now report zero known vulnerabilities, and all regression checks passed on the current checkout. See [security audit and remediation evidence](docs/Handover.md#defensive-security-audit).
+
+## Issue tracker setup
+
+The Matt Pocock skills use [GitHub Issues](docs/agents/issue-tracker.md) and the [default triage labels](docs/agents/triage-labels.md). See [setup verification](docs/Handover.md#issue-tracker-setup).
 
 ## Remaining rehearsal work
+
+The two accessibility fixes from the design-system review are integrated into local main at `3506617`. The pending card action keeps its label and shows separate progress, and the navigation focus outline stays within the link. Sticky destination links and tighter Cards hero spacing remain optional. See [fix verification](docs/Handover.md#design-review-fixes).
 
 The Orca worktree example is complete. A worker committed the [quick check guide](docs/DemoQuickCheck.md) on `worktree-demo`, and the lead reviewed and fast-forwarded that commit into `main`. See [integration evidence](docs/Handover.md#orca-worktree-example).
 
 1. **Live delegation and human review.** Recreate the separate baseline worktree using the README. The prior rehearsal reached the expected red test, then a Codex usage limit interrupted live delegation. Replay the analyst decision, implementation, independent review, and seeded-defect fix using the walkthrough. The approved scope is simulated card status.
 2. **Live subagent hook.** Verify that a real completed Codex subagent produces a new metadata-only `SubagentStop` record. Live `PreToolUse` secret-path enforcement has already been observed.
 3. **Presentation accessibility.** Desktop and narrow layouts and keyboard card controls have browser evidence. Verify successful updates and errors with a live screen reader and record the results.
-4. **Submission and invitation.** A draft exists in [Handover](docs/Handover.md#submission-draft). The [private GitHub repository](https://github.com/dx-pranta/card-demo) has been created. Publishing `main` and the rehearsal tags is pending because this session cannot approve `git push`. Finalising the invitation requires the recipient and meeting details. Confirm reviewer access before sending.
+4. **Submission and invitation.** A draft exists in [Handover](docs/Handover.md#submission-draft). The [private GitHub repository](https://github.com/dx-pranta/card-demo) tracks the current committed `main`. The latest working-tree changes still need a commit before they can be published. Finalising the invitation requires the recipient and meeting details. Confirm reviewer access before sending.
 
 See [HANDOFF.md](HANDOFF.md) for role ownership and operating instructions.
