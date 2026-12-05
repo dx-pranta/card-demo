@@ -61,6 +61,8 @@ The Matt Pocock skills use [GitHub Issues](docs/agents/issue-tracker.md) and the
 
 [Issue #3](https://github.com/dx-pranta/card-demo/issues/3) is integrated and verified on `feature/add-filter`. [Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is integrated and verified on `feature/add-filter`. See [live-update verification](docs/Handover.md#live-updates-under-an-active-activity-filter). See [Activity filter verification](docs/Handover.md#activity-filter-verification).
 
+The [customer interface review fixes](docs/Handover.md#customer-interface-review-fixes) passed the handover suite on the React layout worktree and await integration review.
+
 ## Remaining rehearsal work
 
 The two accessibility fixes from the design-system review are integrated into local main at `3506617`. The pending card action keeps its label and shows separate progress, and the navigation focus outline stays within the link. Sticky destination links and tighter Cards hero spacing remain optional. See [fix verification](docs/Handover.md#design-review-fixes).

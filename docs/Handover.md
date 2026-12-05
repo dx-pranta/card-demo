@@ -154,3 +154,7 @@ Independent standards and spec reviews found no blocking issues. The review note
 Typecheck, lint, the 11 focused tests, all 27 Vitest tests, and the production build passed on the ticket worktree. An independent Chromium 159 review used the unchanged app at base `63dfefe`. At 1440×900 and 390×844, freeze and unfreeze Everyday debit, open Activity, Tab into the radio group, and cycle through options with the arrow keys. Focus and selection moved together, the results updated, and Tab left the group. The focus outline was visible and the page fit both viewports. Live screen-reader output and other browser engines were not checked.
 
 After operator approval, the lead fast-forwarded `feature/add-filter` to `2228aaa`. Typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium smoke tests passed on the target branch. Orca removed the clean ticket worktree and retained its branch.
+
+### Customer interface review fixes
+
+On the react-layout-6 worktree, the follow-up to `1e2f6b5` gives the unstyled Activity history an explicit list role, marks the card-face brand as non-translatable, and applies the existing touch styles to both the Activity radio and its label. Typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium journeys passed. Live Safari VoiceOver list announcements and physical-device tap feedback remain unverified.

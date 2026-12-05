@@ -11,7 +11,7 @@ export function CardPanel({ entry: { card, update }, onToggle }: {
 
   return <article aria-labelledby={card.id}>
     <div className={'face ' + card.tone} aria-hidden="true">
-      <span>Sound Bank</span><span className="chip" /><span className="digits">•••• {card.lastFour}</span>
+      <span translate="no">Sound Bank</span><span className="chip" /><span className="digits">•••• {card.lastFour}</span>
     </div>
     <div className="details">
       <h3 id={card.id}>{card.nickname}</h3>

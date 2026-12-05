@@ -13,7 +13,7 @@
 
 * { box-sizing: border-box; }
 body { margin: 0; }
-a, button {
+a, button, .activity-filter label, .activity-filter input {
   touch-action: manipulation;
   -webkit-tap-highlight-color: rgb(38 119 110 / 25%);
 }

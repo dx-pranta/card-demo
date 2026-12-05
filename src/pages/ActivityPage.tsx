@@ -42,7 +42,7 @@ export function ActivityPage({ entries }: { entries: readonly CardActivity[] }) 
         ) : visibleEntries.length === 0 ? (
           <p className="activity-no-matches">{filter === 'freeze' ? 'No freeze changes this session' : 'No unfreeze changes this session'}</p>
         ) : (
-          <ol reversed>
+          <ol reversed role="list">
             {visibleEntries.map(entry => (
               <li key={entry.sequence}>
                 <span><strong>{entry.nickname}</strong><small>Ending in {entry.lastFour}</small></span>
