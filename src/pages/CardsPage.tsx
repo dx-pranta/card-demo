@@ -1,6 +1,6 @@
-import type { Card } from './cards';
-import { CardPanel } from './CardPanel';
-import type { SessionCard } from './useCardSession';
+import type { Card } from '../cards';
+import { CardPanel } from '../components/CardPanel';
+import type { SessionCard } from '../useCardSession';
 
 export function CardsPage({ cards, onToggle }: {
   cards: readonly SessionCard[];

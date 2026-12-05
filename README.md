@@ -21,7 +21,8 @@ Open the URL printed by Vite, usually `http://localhost:5173`. Stop the server w
 | --- | --- |
 | App shell and navigation | [src/App.tsx](src/App.tsx) renders the shared layout and hash-based routes. |
 | Card fixtures and session state | [src/cards.ts](src/cards.ts) defines card data and the simulated updater. [src/useCardSession.ts](src/useCardSession.ts) manages per-card updates and activity. |
-| Customer views | [src/CardsPage.tsx](src/CardsPage.tsx) and [src/CardPanel.tsx](src/CardPanel.tsx) render card controls. [src/DemoPages.tsx](src/DemoPages.tsx) renders Overview and Activity. |
+| Customer pages | [OverviewPage](src/pages/OverviewPage.tsx) shows card summaries, [CardsPage](src/pages/CardsPage.tsx) provides card controls, and [ActivityPage](src/pages/ActivityPage.tsx) lists and filters session activity. |
+| Card components | [CardPanel](src/components/CardPanel.tsx) renders an individual card and its controls. Overview and CardPanel share [CardStatusBadge](src/components/CardStatusBadge.tsx). |
 | Tests | [src/](src/) contains Vitest and Testing Library UI tests, [e2e/](e2e/) contains Playwright journeys, and [scripts/](scripts/) contains Codex hook handlers and guard tests. |
 | Project docs | [GLOSSARY.md](GLOSSARY.md) defines domain terms, [plan.md](plan.md) tracks current work, and [docs/Handover.md](docs/Handover.md) records verification evidence. |
 

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
-import { Activity, Overview } from './DemoPages';
-import { CardsPage } from './CardsPage';
+import { ActivityPage } from './pages/ActivityPage';
+import { OverviewPage } from './pages/OverviewPage';
+import { CardsPage } from './pages/CardsPage';
 import { cardUpdateError, type UpdateCard } from './cards';
 import { useCardSession } from './useCardSession';
 
@@ -76,8 +77,8 @@ export function App({ updateCard }: { updateCard?: UpdateCard }) {
           <p>{page.description}</p>
         </div>
       </div>
-      {page.id === 'overview' && <Overview cards={cards.map(entry => entry.card)} />}
-      {page.id === 'activity' && <Activity entries={activity} />}
+      {page.id === 'overview' && <OverviewPage cards={cards.map(entry => entry.card)} />}
+      {page.id === 'activity' && <ActivityPage entries={activity} />}
       {page.id === 'cards' && <CardsPage cards={cards} onToggle={toggleCard} />}
     </main>
     <footer><div className="page-width"><span translate="no">Sound Bank</span> · Card controls simulation</div></footer>

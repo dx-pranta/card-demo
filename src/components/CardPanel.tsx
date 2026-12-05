@@ -1,6 +1,6 @@
 import { CardStatusBadge } from './CardStatusBadge';
-import { cardUpdateError, type Card } from './cards';
-import type { SessionCard } from './useCardSession';
+import { cardUpdateError, type Card } from '../cards';
+import type { SessionCard } from '../useCardSession';
 
 export function CardPanel({ entry: { card, update }, onToggle }: {
   entry: SessionCard;
