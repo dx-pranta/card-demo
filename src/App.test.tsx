@@ -141,3 +141,33 @@ test('filters session activity by change type across both cards', async () => {
   render(<App />);
   expect(screen.getByRole('radio', { name: 'All changes', checked: true })).toBeTruthy();
 });
+
+test('combines card and change filters for historical activity', async () => {
+  const user = userEvent.setup();
+  render(<App />);
+
+  for (const name of ['Everyday debit', 'Travel debit']) {
+    await user.click(screen.getByRole('button', { name: 'Freeze card: ' + name }));
+    await screen.findByRole('button', { name: 'Unfreeze card: ' + name });
+  }
+  await user.click(screen.getByRole('button', { name: 'Unfreeze card: Everyday debit' }));
+  await screen.findByRole('button', { name: 'Freeze card: Everyday debit' });
+  await user.click(screen.getByRole('link', { name: 'Activity' }));
+
+  const activity = within(await screen.findByRole('region', { name: 'Session activity' }));
+  const card = activity.getByRole('combobox', { name: 'Filter by card' });
+  await user.selectOptions(card, 'Travel debit');
+  await user.click(activity.getByRole('radio', { name: 'Frozen' }));
+  const freeze = within(activity.getByRole('listitem'));
+  expect(freeze.getByText('Travel debit')).toBeTruthy();
+  expect(freeze.getByText('Card frozen')).toBeTruthy();
+
+  await user.click(activity.getByRole('radio', { name: 'Unfrozen' }));
+  expect(activity.queryByRole('listitem')).toBeNull();
+  expect(activity.getByText('No activity matches these filters')).toBeTruthy();
+
+  await user.selectOptions(card, 'All cards');
+  const unfreeze = within(activity.getByRole('listitem'));
+  expect(unfreeze.getByText('Everyday debit')).toBeTruthy();
+  expect(unfreeze.getByText('Card unfrozen')).toBeTruthy();
+});
