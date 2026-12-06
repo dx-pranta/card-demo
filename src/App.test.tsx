@@ -21,6 +21,11 @@ test('opens the customer activity page directly', () => {
   expect(activity.queryByRole('listitem')).toBeNull();
   expect(activity.getByRole('radio', { name: 'All changes', checked: true })).toBeTruthy();
   expect(activity.getAllByRole('radio')).toHaveLength(3);
+  const card = within(activity.getByRole('combobox', { name: 'Filter by card' }));
+  expect(card.getAllByRole('option').map(option => option.textContent)).toEqual([
+    'All cards', 'Everyday debit', 'Travel debit',
+  ]);
+  expect(card.getByRole('option', { name: 'All cards', selected: true })).toBeTruthy();
   expect(activity.getByText('Successful freeze and unfreeze changes will appear here.')).toBeTruthy();
   expect(activity.getByRole('link', { name: 'Manage cards' })).toBeTruthy();
 });
@@ -132,7 +137,7 @@ test('filters session activity by change type across both cards', async () => {
   expect(unfreeze.getByText('Card unfrozen')).toBeTruthy();
   await user.click(reopenedActivity.getByRole('radio', { name: 'Frozen' }));
   expect(reopenedActivity.getAllByRole('listitem')).toHaveLength(2);
-  expect(reopenedActivity.getByText('Everyday debit')).toBeTruthy();
+  expect(within(reopenedActivity.getByRole('list')).getByText('Everyday debit')).toBeTruthy();
   await user.click(reopenedActivity.getByRole('radio', { name: 'All changes' }));
   expect(reopenedActivity.getAllByRole('listitem')).toHaveLength(3);
 
@@ -170,4 +175,13 @@ test('combines card and change filters for historical activity', async () => {
   const unfreeze = within(activity.getByRole('listitem'));
   expect(unfreeze.getByText('Everyday debit')).toBeTruthy();
   expect(unfreeze.getByText('Card unfrozen')).toBeTruthy();
+
+  await user.selectOptions(card, 'Travel debit');
+  await user.click(screen.getByRole('link', { name: 'Cards' }));
+  await screen.findByRole('heading', { name: 'Cards', level: 1 });
+  await user.click(screen.getByRole('link', { name: 'Activity' }));
+  const reopened = within(await screen.findByRole('region', { name: 'Session activity' }));
+  expect(reopened.getByRole('option', { name: 'All cards', selected: true })).toBeTruthy();
+  expect(reopened.getByRole('radio', { name: 'All changes', checked: true })).toBeTruthy();
+  expect(reopened.getAllByRole('listitem')).toHaveLength(3);
 });

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { Card } from '../cards';
 import type { CardActivity } from '../useCardSession';
 
 type ActivityFilter = 'all' | CardActivity['change'];
@@ -9,9 +10,18 @@ const activityFilters: ReadonlyArray<{ value: ActivityFilter; label: string }> =
   { value: 'unfreeze', label: 'Unfrozen' },
 ];
 
-export function ActivityPage({ entries }: { entries: readonly CardActivity[] }) {
+interface ActivityPageProps {
+  cards: readonly Card[];
+  entries: readonly CardActivity[];
+}
+
+export function ActivityPage({ cards, entries }: ActivityPageProps) {
   const [filter, setFilter] = useState<ActivityFilter>('all');
-  const visibleEntries = filter === 'all' ? entries : entries.filter(entry => entry.change === filter);
+  const [cardId, setCardId] = useState('');
+  const visibleEntries = entries.filter(entry =>
+    (!cardId || entry.cardId === cardId) && (filter === 'all' || entry.change === filter)
+  );
+  const changeMessage = filter === 'freeze' ? 'No freeze changes this session' : 'No unfreeze changes this session';
 
   return (
     <div className="activity-page page-width">
@@ -34,13 +44,20 @@ export function ActivityPage({ entries }: { entries: readonly CardActivity[] }) 
             ))}
           </div>
         </fieldset>
+        <label className="activity-card-filter">
+          Filter by card
+          <select value={cardId} onChange={event => setCardId(event.target.value)}>
+            <option value="">All cards</option>
+            {cards.map(card => <option key={card.id} value={card.id}>{card.nickname}</option>)}
+          </select>
+        </label>
         {entries.length === 0 ? (
           <div className="activity-empty">
             <p>Successful freeze and unfreeze changes will appear here.</p>
             <a className="page-link" href="#cards">Manage cards</a>
           </div>
         ) : visibleEntries.length === 0 ? (
-          <p className="activity-no-matches">{filter === 'freeze' ? 'No freeze changes this session' : 'No unfreeze changes this session'}</p>
+          <p className="activity-no-matches">{cardId ? 'No activity matches these filters' : changeMessage}</p>
         ) : (
           <ol reversed role="list">
             {visibleEntries.map(entry => (

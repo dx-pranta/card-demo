@@ -36,9 +36,11 @@ test('uses the keyboard to freeze and unfreeze while retaining focus', async () 
 });
 
 test.each([
-  { filter: 'Frozen', matches: true },
-  { filter: 'Unfrozen', matches: false },
-])('records a pending freeze while Activity shows $filter', async ({ filter, matches }) => {
+  { card: 'Everyday debit', filter: 'Frozen', emptyMessage: null },
+  { card: 'All cards', filter: 'Unfrozen', emptyMessage: 'No unfreeze changes this session' },
+  { card: 'Everyday debit', filter: 'Unfrozen', emptyMessage: 'No activity matches these filters' },
+  { card: 'Travel debit', filter: 'Frozen', emptyMessage: 'No activity matches these filters' },
+])('records a pending freeze while Activity shows $card and $filter', async ({ card, filter, emptyMessage }) => {
   const user = userEvent.setup();
   let finishUpdate = () => {};
   render(<App updateCard={(id, status) => new Promise(resolve => {
@@ -49,15 +51,20 @@ test.each([
   const navigation = within(screen.getByRole('navigation'));
   await user.click(navigation.getByRole('link', { name: 'Activity' }));
   const activity = within(await screen.findByRole('region', { name: 'Session activity' }));
+  const cardFilter = activity.getByRole('combobox', { name: 'Filter by card' });
+  await user.selectOptions(cardFilter, card);
   await user.click(activity.getByRole('radio', { name: filter }));
+  expect(activity.getByRole('link', { name: 'Manage cards' })).toBeTruthy();
   expect(activity.queryByRole('listitem')).toBeNull();
 
   finishUpdate();
   expect((await screen.findByText('Everyday debit is now frozen.')).getAttribute('role')).toBe('status');
   expect(activity.getByRole('radio', { name: filter, checked: true })).toBeTruthy();
-  if (!matches) {
-    expect(activity.getByText('No unfreeze changes this session')).toBeTruthy();
+  expect(activity.getByRole('option', { name: card, selected: true })).toBeTruthy();
+  if (emptyMessage) {
+    expect(activity.getByText(emptyMessage)).toBeTruthy();
     expect(activity.queryByRole('listitem')).toBeNull();
+    await user.selectOptions(cardFilter, 'All cards');
     await user.click(activity.getByRole('radio', { name: 'All changes' }));
   }
   expect(within(activity.getByRole('listitem')).getByText('Card frozen')).toBeTruthy();

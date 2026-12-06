@@ -70,3 +70,29 @@ test('reload clears activity and resets both cards to Active', async ({ page }) 
   await expect(everyday.getByText('Active', { exact: true })).toBeVisible();
   await expect(travel.getByText('Active', { exact: true })).toBeVisible();
 });
+
+for (const width of [1280, 390]) {
+  test(`operate both Activity filters by keyboard at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/#cards');
+    await page.getByRole('button', { name: 'Freeze card: Travel debit', exact: true }).press('Enter');
+    await expect(page.getByRole('button', { name: 'Unfreeze card: Travel debit' })).toBeVisible();
+    await page.getByRole('link', { name: 'Activity' }).press('Enter');
+    await expect(page.getByRole('heading', { name: 'Activity', level: 1 })).toBeFocused();
+
+    await page.keyboard.press('Tab');
+    await expect(page.getByRole('radio', { name: 'All changes' })).toBeFocused();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByRole('radio', { name: 'Frozen', exact: true })).toBeChecked();
+    await page.keyboard.press('Tab');
+    const card = page.getByRole('combobox', { name: 'Filter by card' });
+    await expect(card).toBeFocused();
+    const entries = page.getByRole('region', { name: 'Session activity' }).getByRole('listitem');
+    await expect(entries).toContainText('Travel debit');
+    await page.keyboard.press('e');
+    await expect(page.getByText('No activity matches these filters')).toBeVisible();
+    await expect(entries).toHaveCount(0);
+    await expect(card).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  });
+}

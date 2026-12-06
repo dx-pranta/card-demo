@@ -78,7 +78,7 @@ export function App({ updateCard }: { updateCard?: UpdateCard }) {
         </div>
       </div>
       {page.id === 'overview' && <OverviewPage cards={cards.map(entry => entry.card)} />}
-      {page.id === 'activity' && <ActivityPage entries={activity} />}
+      {page.id === 'activity' && <ActivityPage cards={cards.map(entry => entry.card)} entries={activity} />}
       {page.id === 'cards' && <CardsPage cards={cards} onToggle={toggleCard} />}
     </main>
     <footer><div className="page-width"><span translate="no">Sound Bank</span> · Card controls simulation</div></footer>

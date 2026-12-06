@@ -10,6 +10,7 @@ export interface SessionCard {
 
 export interface CardActivity {
   sequence: number;
+  cardId: Card['id'];
   nickname: Card['nickname'];
   lastFour: Card['lastFour'];
   change: 'freeze' | 'unfreeze';
@@ -44,6 +45,7 @@ export function useCardSession(updateCard: UpdateCard = simulateCardUpdate) {
         cards: previous.cards.map(entry => entry.card.id === id ? { card: updated, update: 'succeeded' } : entry),
         activity: [{
           sequence: previous.activity.length + 1,
+          cardId: id,
           nickname: updated.nickname,
           lastFour: updated.lastFour,
           change: updated.status === 'Frozen' ? 'freeze' : 'unfreeze',
