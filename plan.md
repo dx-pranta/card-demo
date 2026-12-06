@@ -25,7 +25,7 @@ The [customer-site spec](docs/CustomerSiteSpec.md) is implemented. The app now h
 | D. Submission docs | README entry points for the customer pages and interview material. |
 | E. Independent verification | Browser checks and automated results are in the [handover](docs/Handover.md#customer-site-verification). |
 
-The debit-card session refactor, accessibility fixes, and both project skill updates are present in the current working tree. The Sound Bank masthead stays visible on scroll. The current app passed all nine tests, typecheck, lint, and the production build. See [masthead verification](docs/Handover.md#sticky-masthead).
+The debit-card session refactor, accessibility fixes, and both project skill updates are integrated. The Sound Bank masthead stays visible on scroll. The original masthead verification passed nine tests, typecheck, lint, and build. See [masthead verification](docs/Handover.md#sticky-masthead).
 
 The customer UI now has a dedicated Cards page and one shared status badge for Overview and Cards. See [refactor verification](docs/Handover.md#react-component-refactor).
 
@@ -47,7 +47,7 @@ The project has a concise `e2e_tester` under `.codex/agents/`. The global agents
 
 The operator found the three new definitions too far removed from the [upstream catalog](https://github.com/proflead/codex-agents-library/tree/ab1fbbbf45a578b736b83bcd45dbb82bf6b06aaf/.codex/agents). The proposed follow-up, pending direction, is to rebuild them from the upstream TOML files while preserving useful workflows, guidelines, and examples. Remove the older model and effort pins and the per-agent sandbox setting, and tailor only the project E2E role to the local Chromium suite and synthetic fixtures. Keep `e2e_tester` in the project and the other two global.
 
-The expanded three-test Chromium suite and new project agent are still working-tree changes. All three Chromium tests, 25 Vitest tests, typecheck, lint, and build passed after the coverage expansion.
+The expanded three-test Chromium suite and new project agent are published on main. All three Chromium tests, 25 Vitest tests, typecheck, lint, and build passed after the coverage expansion.
 
 ## Security audit follow-up
 
@@ -61,7 +61,7 @@ The Matt Pocock skills use [GitHub Issues](docs/agents/issue-tracker.md) and the
 
 [Issue #3](https://github.com/dx-pranta/card-demo/issues/3) is integrated and verified on `feature/add-filter`. [Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is integrated and verified on `feature/add-filter`. See [live-update verification](docs/Handover.md#live-updates-under-an-active-activity-filter). See [Activity filter verification](docs/Handover.md#activity-filter-verification).
 
-[Ticket #6](https://github.com/dx-pranta/card-demo/issues/6) is integrated and verified on local main. Commit `1e2f6b5` separates the route pages and groups the card components, and `5a20878` addresses the interface review. See [verification for ticket #6](docs/Handover.md#ticket-6-react-pages-and-components).
+[Ticket #6](https://github.com/dx-pranta/card-demo/issues/6) and its parent spec #5 are closed as completed after verification and publication on GitHub main. Commit `1e2f6b5` separates the route pages and groups the card components, and `5a20878` addresses the interface review. See [verification for ticket #6](docs/Handover.md#ticket-6-react-pages-and-components).
 
 ## Remaining rehearsal work
 
@@ -72,6 +72,6 @@ The Orca worktree example is complete. A worker committed the [quick check guide
 1. **Live delegation and human review.** Recreate the separate baseline worktree using the README. The prior rehearsal reached the expected red test, then a Codex usage limit interrupted live delegation. Replay the analyst decision, implementation, independent review, and seeded-defect fix using the walkthrough. The approved scope is simulated card status.
 2. **Live subagent hook.** Verify that a real completed Codex subagent produces a new metadata-only `SubagentStop` record. Live `PreToolUse` secret-path enforcement has already been observed.
 3. **Presentation accessibility.** Desktop and narrow layouts and keyboard card controls have browser evidence. Verify successful updates and errors with a live screen reader and record the results.
-4. **Submission and invitation.** A draft exists in [Handover](docs/Handover.md#submission-draft). The [private GitHub repository](https://github.com/dx-pranta/card-demo) tracks the current committed `main`. The latest working-tree changes still need a commit before they can be published. Finalising the invitation requires the recipient and meeting details. Confirm reviewer access before sending.
+4. **Submission and invitation.** A draft exists in [Handover](docs/Handover.md#submission-draft). The [private GitHub repository](https://github.com/dx-pranta/card-demo) tracks the current committed `main`. Finalising the invitation requires the recipient and meeting details. Confirm reviewer access before sending.
 
 See [HANDOFF.md](HANDOFF.md) for role ownership and operating instructions.

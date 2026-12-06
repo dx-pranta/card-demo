@@ -164,3 +164,7 @@ After operator approval, the lead fast-forwarded local main to `a43b662`. On Nod
 ### Customer interface review fixes
 
 On the react-layout-6 worktree, the follow-up to `1e2f6b5` gives the unstyled Activity history an explicit list role, marks the card-face brand as non-translatable, and applies the existing touch styles to both the Activity radio and its label. Typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium journeys passed. Live Safari VoiceOver list announcements and physical-device tap feedback remain unverified.
+
+## React layout issue closeout
+
+Verified that GitHub main at `6ca4df2` contains the approved React layout and accessibility follow-up. After recording completion evidence in GitHub, closed [ticket #6](https://github.com/dx-pranta/card-demo/issues/6), then [spec #5](https://github.com/dx-pranta/card-demo/issues/5). Both report Completed.
