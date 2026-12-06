@@ -59,7 +59,7 @@ The Matt Pocock skills use [GitHub Issues](docs/agents/issue-tracker.md) and the
 
 ## Activity filters
 
-[Spec #7](https://github.com/dx-pranta/card-demo/issues/7) defines filtering Activity by debit card alongside change type. After operator approval, [ticket #8](https://github.com/dx-pranta/card-demo/issues/8) was integrated and verified on local `main` at `62e1c04`. The Orca worktree was removed. GitHub publication and issue closeout are pending. See [verification evidence](docs/Handover.md#activity-card-filter-review).
+[Spec #7](https://github.com/dx-pranta/card-demo/issues/7) defines filtering Activity by debit card alongside change type. After operator approval, [ticket #8](https://github.com/dx-pranta/card-demo/issues/8) was integrated and verified at `62e1c04`. GitHub `main` includes the change, both issues are closed as completed, and the Orca worktree was removed. See [verification evidence](docs/Handover.md#activity-card-filter-review).
 
 [Issue #3](https://github.com/dx-pranta/card-demo/issues/3) is integrated and verified on `feature/add-filter`. [Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is integrated and verified on `feature/add-filter`. See [live-update verification](docs/Handover.md#live-updates-under-an-active-activity-filter). See [Activity filter verification](docs/Handover.md#activity-filter-verification).
 
@@ -74,6 +74,6 @@ The Orca worktree example is complete. A worker committed the [quick check guide
 1. **Live delegation and human review.** Recreate the separate baseline worktree using the README. The prior rehearsal reached the expected red test, then a Codex usage limit interrupted live delegation. Replay the analyst decision, implementation, independent review, and seeded-defect fix using the walkthrough. The approved scope is simulated card status.
 2. **Live subagent hook.** Verify that a real completed Codex subagent produces a new metadata-only `SubagentStop` record. Live `PreToolUse` secret-path enforcement has already been observed.
 3. **Presentation accessibility.** Desktop and narrow layouts and keyboard card controls have browser evidence. Verify successful updates and errors with a live screen reader and record the results.
-4. **Submission and invitation.** A draft exists in [Handover](docs/Handover.md#submission-draft). The [private GitHub repository](https://github.com/dx-pranta/card-demo) tracks the current committed `main`. Finalising the invitation requires the recipient and meeting details. Confirm reviewer access before sending.
+4. **Submission and invitation.** Confirm reviewer access to the [private GitHub repository](https://github.com/dx-pranta/card-demo) and share the README for the submitted commit. Arrange the walkthrough with the interviewer separately.
 
 See [HANDOFF.md](HANDOFF.md) for role ownership and operating instructions.

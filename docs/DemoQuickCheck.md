@@ -1,6 +1,6 @@
 # Try a card freeze
 
-From the project folder, run `npm run dev` to start the local demo. Open the local URL printed in the terminal. Sound Bank uses sample cards.
+Follow the [README quick start](../README.md#quick-start) to install dependencies and start the local demo. Open the URL printed in the terminal. Sound Bank uses sample cards.
 
 1. Open **Cards**. Everyday debit and Travel debit both show **Active**.
 2. Select **Freeze card** on Everyday debit. Confirm Everyday debit shows **Frozen** and Travel debit stays **Active**.

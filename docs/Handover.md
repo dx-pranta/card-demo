@@ -1,22 +1,30 @@
 # Handover
 
+## Submission overview
+
+For setup and replay instructions, start with the [README](../README.md). The [15-minute walkthrough](Walkthrough.md) shows how to demonstrate the card-freeze change, and the [remaining rehearsal checks](../plan.md#remaining-rehearsal-work) track presentation preparation. The sections below include historical evidence from earlier checkpoints and feature work.
+
+The submission check at `3807579` with the documentation updates passed typecheck, lint, all 30 Vitest tests, the production build, and all five Chromium tests on Node 24.14.0. The internal links and headings in tracked Markdown resolved.
+
+## Original card-freeze verification
+
 | Criteria | Observed evidence |
 | --- | --- |
 | AC1 | The isolation test fails at red because the Freeze button is missing. It also fails at seeded-defect because the Travel card displays Frozen. The same test passes on main. |
 | AC2, AC5 | The rendered UI test uses Tab, Enter and Space. It checks retained focus, named controls, and status text. |
 | AC3, AC4 | The rendered UI test simulates a rejected request, confirms one request for repeated activation, verifies preserved status, and retries successfully. |
 
-Four tests passed. TypeScript, ESLint and the Vite production build passed. The hook handler wrote a metadata-only event when called with synthetic input. Live Codex hook dispatch, delegated rehearsal, physical browser layout and screen-reader output still need verification in the presentation environment.
+At the original completed checkpoint, four tests passed along with typecheck, lint, and the production build. The hook handler wrote a metadata-only event when called with synthetic input.
 
 The bank, brand standards and card details are fictional. State resets on reload. Payment handling and real issuer policies remain open decisions outside the simulation.
 
-## Latest rehearsal attempt
+## Earlier baseline rehearsal
 
 - In a detached `baseline` worktree, the original test suite passed. After restoring the `red` acceptance test, `npm test -- src/freeze.test.tsx` failed as expected because the named Freeze action is missing.
 - In the completed checkout, `npm run typecheck`, `npm run lint`, `npm test` (4 tests), and `npm run build` passed. `npm audit --omit=dev --audit-level=moderate` found no runtime dependency advisories.
 - A live Codex analyst run could not proceed: the CLI reported that the account had reached its usage limit before returning the delegated analysis. No new hook-dispatch evidence was produced by this attempt.
 - `npm ci` succeeded under Node 20.17.0 but reported that `eslint-visitor-keys` requires Node 20.19.0 or newer, and reported three dependency advisories overall. Use Node 20.19+ for rehearsal; review the development-dependency advisories separately.
-- Still open: replaying delegation and the implementation/fix sequence, confirming a new live hook event, and observing desktop/narrow browser behavior and screen-reader output.
+- This run stopped before the full delegation sequence and browser checks. See the [remaining rehearsal checks](../plan.md#remaining-rehearsal-work) for current status.
 
 ## Card management refresh
 
@@ -90,19 +98,9 @@ The bank, brand standards and card details are fictional. State resets on reload
 
 ## Interviewer replay verification
 
+- Checked the README’s fresh-machine setup against the bundled project skills and the upstream Matt Pocock and Orca install instructions. All local README links resolved and all four tags were present on GitHub. On Node 24.14.0, typecheck, lint, all 30 Vitest tests, the build, and all five Chromium tests passed. A fresh installation of the global skills and a full live replay on a coworker’s machine remain unverified.
 - On Node 24.14.0, installed each tag’s lockfile with `npm ci --no-audit --no-fund` in its own temporary worktree and ran `npm test`. `baseline` passed one test and `completed` passed four. The isolation test failed at `red` because the named Freeze button was missing and at `seeded-defect` because Travel debit showed Frozen instead of Active.
 - Verified the local links in the README replay section. On `main` at `1687ee6` with the documentation changes in the working tree, typecheck, lint, all 27 tests, and the production build passed. Interviewer repository access and live Codex delegation remain open.
-
-## Submission draft
-
-Hi [name],
-
-Here is my weekend assignment [repository link]. The demo starts with a two-card banking UI and follows a request to temporarily freeze one card through requirements, human review, implementation, testing and handover. The README includes setup commands and a 15-minute walkthrough.
-
-Could we meet for 15 minutes on [date and time, with time zone]? I’ll show the baseline, the payment-policy decision, the Codex workflow and the tested result.
-
-Thanks,  
-[Your name]
 
 ## Defensive security audit
 
@@ -144,7 +142,7 @@ Verified that analyst, implementer, and reviewer parse as TOML and retain inheri
 
 ## Activity filter verification
 
-Published [spec #7](https://github.com/dx-pranta/card-demo/issues/7) for filtering Activity by debit card and verified that it is open with the `ready-for-agent` label. Typecheck, lint, all 27 tests, and the production build passed on Node 24 after publication. Feature verification is pending implementation.
+[Spec #7](https://github.com/dx-pranta/card-demo/issues/7) was published with the `ready-for-agent` label. See the [Activity card filter review](#activity-card-filter-review) for implementation and closeout evidence.
 
 [Issue #3](https://github.com/dx-pranta/card-demo/issues/3) was implemented in the Orca worktree `activity-filter-3` on `ticket/3-activity-filter`. The worker's app and test commit is `11add2f`. The focused App test initially failed because the filter group was missing, then all 10 App tests passed.
 
@@ -158,7 +156,7 @@ Independent standards and spec reviews found no blocking issues. The review note
 
 - In Orca worktree `activity-card-filter-8`, the rendered-app test at `a30cf21` completed the card updates and failed on the missing **Filter by card** combobox. The same scenario passed at `62e1c04`.
 - On Node 24.14.0, typecheck, lint, 30 Vitest tests, the production build, and five Chromium tests passed on the clean ticket branch. The independent spec reviewer reproduced the expected red failure and verified keyboard operation and layout at 1280 px and 390 px. The standards review found no required fixes. Live screen-reader output remains unverified.
-- The operator tested and approved [ticket #8](https://github.com/dx-pranta/card-demo/issues/8). Local `main` fast-forwarded to `62e1c04`. Typecheck, lint, all 30 Vitest tests, the production build, and all five Chromium tests passed again on `main` with Node 24.14.0. Orca removed the clean ticket worktree after integration. GitHub publication and issue closeout are pending.
+- The operator tested and approved [ticket #8](https://github.com/dx-pranta/card-demo/issues/8). Local `main` fast-forwarded to `62e1c04`. Typecheck, lint, all 30 Vitest tests, the production build, and all five Chromium tests passed again on `main` with Node 24.14.0. Orca removed the clean ticket worktree after integration. GitHub `main` includes the implementation, and ticket #8 and spec #7 are closed as completed.
 
 ### Live updates under an active Activity filter
 

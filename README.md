@@ -6,9 +6,11 @@ The application runs entirely in the browser with synthetic fixtures. It require
 
 ## Quick start
 
-Use Node.js 20.19 or newer (Node 24 recommended) and npm. Run these commands from the repository root.
+You’ll need Git, Node.js 20.19 or newer (Node 24 recommended), npm, and a GitHub account with access to this private repository. Authenticate Git with that account before cloning.
 
 ```sh
+git clone https://github.com/dx-pranta/card-demo.git
+cd card-demo
 npm ci
 npm run dev
 ```
@@ -19,11 +21,11 @@ Open the URL printed by Vite, usually `http://localhost:5173`. Stop the server w
 
 ### Run the app and tests
 
-Clone this private repository using a GitHub account with access. Use Git, Node.js 20.19 or newer (Node 24 recommended), and npm. Follow [Quick start](#quick-start) to run the app and [Test and build](#test-and-build) to verify it. Install Chromium with `npx playwright install chromium` before running the browser suite. The app uses synthetic data and runs without API keys.
+Follow [Quick start](#quick-start) and [Test and build](#test-and-build). To try the main customer flow, open **Cards**, freeze **Everyday debit**, and confirm **Travel debit** stays Active. Open **Activity** to see the entry and try filtering by card and change type. Reload to start a fresh session.
 
 ### Replay the test-driven checkpoints
 
-From the repository root, fetch the tags and run the baseline suite in a separate worktree.
+This replay uses Git, Node.js, and npm. From the repository root, fetch the tags and run the baseline suite in a separate worktree.
 
 ```sh
 git fetch --tags origin
@@ -31,7 +33,16 @@ git worktree add --detach ../card-baseline baseline
 (cd ../card-baseline && npm ci && npm test)
 ```
 
-Repeat the last two commands for each remaining tag, replacing `baseline` with the tag name in both the directory and the Git ref. Git, Node.js, and npm are sufficient for this replay.
+Run the remaining checkpoints from the same repository root. Install dependencies in each worktree so it uses its own lockfile. The `red` and `seeded-defect` test commands should exit with a failure, as shown below.
+
+```sh
+git worktree add --detach ../card-red red
+(cd ../card-red && npm ci && npm test)
+git worktree add --detach ../card-seeded-defect seeded-defect
+(cd ../card-seeded-defect && npm ci && npm test)
+git worktree add --detach ../card-completed completed
+(cd ../card-completed && npm ci && npm test)
+```
 
 | Tag | Expected result |
 | --- | --- |
@@ -42,13 +53,29 @@ Repeat the last two commands for each remaining tag, replacing `baseline` with t
 
 ### Replay live Codex delegation
 
-Use an authenticated Codex CLI session with available usage. Launch it in the baseline worktree, review the project's hook configuration, and approve project and hook trust when prompted. The `analyst`, `implementer`, and `reviewer` roles and the `banking-ui` and `verify-demo` skills are included in the checkout. Follow the plain-language prompts and human review steps in the [15-minute walkthrough](docs/Walkthrough.md).
+Install and sign in to the [Codex CLI](https://developers.openai.com/codex/cli/) with an account that can run agents. Run `codex` from `../card-baseline` and follow the plain-language prompts in the current branch’s [15-minute walkthrough](docs/Walkthrough.md). The baseline includes its own `analyst`, `implementer`, and `reviewer` roles, plus `banking-ui` and `verify-demo`. Review `.codex/hooks.json` and the referenced script before granting project and hook trust. Use `/hooks` to inspect hook approval in Codex. A live subagent completion should append a metadata-only entry to `.demo/agent-events.jsonl` in that worktree.
+
+For the side-by-side demo, start Vite in `../card-baseline` on port 5174 and in `../card-completed` on port 5173. Run `npm run dev -- --port <port>` in each worktree after `npm ci`. Keep the tagged worktrees if you want to repeat the walkthrough. Use `git worktree remove <path>` from the original checkout once you’ve saved any rehearsal changes you want to keep.
 
 ### Run the full ticket workflow
 
-Install the [Matt Pocock skills for Codex](https://github.com/mattpocock/skills#installation-30-second-setup). The workflow uses `grill-with-docs` (which calls `grilling` and `domain-modeling`), `to-spec`, `to-tickets`, `implement`, `tdd`, and `code-review`. Include `implement-spec` for whole-spec coordination. The [tracker and triage configuration](docs/agents/issue-tracker.md) is already in the repo.
+Use the latest project checkout for new ticket work. It includes the two Sound Bank skills under `.agents/skills/`, six project roles under `.codex/agents/`, and the project’s Codex configuration and hooks. Install the tools and user-level skills below for the parts of the workflow you want to reproduce.
 
-Use Orca for the worker tabs and worktrees described in the [handoff](HANDOFF.md#worktree-workflow). Publishing and closing tickets require an authenticated GitHub CLI (`gh`) and write access to the configured tracker. Verify the target with `gh repo view` before publishing.
+| Tool or skill | Setup and purpose |
+| --- | --- |
+| Matt Pocock skills | Follow the [upstream Codex installation instructions](https://github.com/mattpocock/skills#installation-30-second-setup). Install or enable `grill-with-docs`, `grilling`, `domain-modeling`, `to-spec`, `to-tickets`, `implement`, `tdd`, and `code-review`. Include `implement-spec` for a spec with multiple tickets. |
+| Orca and `orca-cli` | Install [Orca](https://github.com/stablyai/orca) and add the clone as a repository. Install the separate [`orca-cli` skill](https://orca.dev/docs/cli/skills) so Codex can create worker tabs and worktrees and clean them up after approval. The `orchestration` skill is optional for supervised workers, and `orca-computer-use` is optional for desktop GUI tasks. Both come from the same Orca skills registry. |
+| GitHub CLI | Install [`gh`](https://cli.github.com/), run `gh auth login`, and verify the target with `gh repo view dx-pranta/card-demo`. Read access is enough to inspect the example. Use an account with the appropriate permissions if you plan to publish issues, close them, or push a branch. |
+
+After installing skills, start a fresh Codex session in the clone and use `/skills` to confirm they are available. The existing checkout already has [tracker configuration](docs/agents/issue-tracker.md) and [triage labels](docs/agents/triage-labels.md). If you’re practising in your own copy, configure its tracker with `setup-matt-pocock-skills` and verify the destination before publishing. [Spec #7](https://github.com/dx-pranta/card-demo/issues/7) and [ticket #8](https://github.com/dx-pranta/card-demo/issues/8) show how a small change was specified, tested, and reviewed.
+
+To install the user-level skills from a terminal, use these upstream commands. Select Codex if the Orca skills installer asks for an agent. If you already installed the Matt Pocock pack as files, you can keep that installation.
+
+```sh
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
+npx skills add https://github.com/stablyai/orca --skill orca-cli --global
+```
 
 ## Codebase map
 
@@ -63,7 +90,7 @@ Use Orca for the worker tabs and worktrees described in the [handoff](HANDOFF.md
 
 ## AI-assisted development
 
-Start an agent session at the repository root. Read [AGENTS.md](AGENTS.md) and [HANDOFF.md](HANDOFF.md) before delegating changes. To follow the complete workflow below, use Codex with the Matt Pocock skills installed, Orca for worker worktrees, and an authenticated GitHub CLI with access to the configured tracker. Check the GitHub target with `gh repo view` before publishing. These tools are only needed for the contribution workflow.
+Start an agent session at the repository root after [setting up the ticket workflow](#run-the-full-ticket-workflow). Read [AGENTS.md](AGENTS.md) and [HANDOFF.md](HANDOFF.md) before delegating changes.
 
 ### From feature request to verified change
 
@@ -91,8 +118,6 @@ Approved, unblocked tickets get separate branches and Orca worktrees. Independen
 - [banking-ui](.agents/skills/banking-ui/SKILL.md) guides the fictional banking UI and its accessibility behaviour. [verify-demo](.agents/skills/verify-demo/SKILL.md) guides independent verification and how to report evidence.
 - The Codex demo includes a secret-path guard, command rules that prompt for ordinary pushes and forbid configured force-push forms, and a metadata-only subagent completion logger. The [walkthrough](docs/Walkthrough.md) shows how to demonstrate these controls, and the [handover](docs/Handover.md#secret-path-hook-and-ownership-guidance) records which hook checks were observed live.
 
-The feature workflow uses separately installed Matt Pocock skills. The repo includes their tracker configuration, the local Codex role definitions, and the two Sound Bank skills.
-
 ## Test and build
 
 Run checks from the repository root after `npm ci`. They can run in a separate terminal while the dev server is open.
@@ -119,12 +144,6 @@ npm run test:e2e
 
 Use `npm run test:e2e -- --headed` to watch the keyboard interaction. Failed runs retain a trace under `test-results/`. Run `npm test` for the separate Vitest suite.
 
-## Tagged interview rehearsal
+## Interview reference
 
-The tags let an interviewer follow the original card-freeze workflow independently of any new ticket. Start at `baseline`, use `red` to see the test fail because the Freeze action is missing, use `seeded-defect` to show that the isolation test catches the second card incorrectly showing Frozen, and use `completed` for the working result.
-
-From this repository, run `git worktree add --detach ../card-baseline baseline` to prepare a clean live workspace. Run `npm ci` there and start Vite on a separate port with `npm run dev -- --port 5174`. In that worktree, launch `codex`, review the project hook source, and approve project trust and hooks when prompted. Keep the completed checkout open on the default Vite port. Rehearse subagent delegation and confirm that a completed agent produces a local JSONL event before presenting.
-
-[Walkthrough and paste-ready prompts](docs/Walkthrough.md)
-
-[Verification and submission draft](docs/Handover.md) · [Open rehearsal checks](plan.md#remaining-rehearsal-work)
+[Walkthrough and paste-ready prompts](docs/Walkthrough.md) · [Verification evidence](docs/Handover.md) · [Open rehearsal checks](plan.md#remaining-rehearsal-work)
