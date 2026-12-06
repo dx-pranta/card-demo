@@ -15,6 +15,41 @@ npm run dev
 
 Open the URL printed by Vite, usually `http://localhost:5173`. Stop the server with Ctrl+C. To use a specific port, run `npm run dev -- --port 5174`.
 
+## Reproduce the demo
+
+### Run the app and tests
+
+Clone this private repository using a GitHub account with access. Use Git, Node.js 20.19 or newer (Node 24 recommended), and npm. Follow [Quick start](#quick-start) to run the app and [Test and build](#test-and-build) to verify it. Install Chromium with `npx playwright install chromium` before running the browser suite. The app uses synthetic data and runs without API keys.
+
+### Replay the test-driven checkpoints
+
+From the repository root, fetch the tags and run the baseline suite in a separate worktree.
+
+```sh
+git fetch --tags origin
+git worktree add --detach ../card-baseline baseline
+(cd ../card-baseline && npm ci && npm test)
+```
+
+Repeat the last two commands for each remaining tag, replacing `baseline` with the tag name in both the directory and the Git ref. Git, Node.js, and npm are sufficient for this replay.
+
+| Tag | Expected result |
+| --- | --- |
+| `baseline` | The existing tests pass. |
+| `red` | The isolation test fails because the Freeze action is missing. |
+| `seeded-defect` | The same test fails because Travel debit incorrectly shows Frozen. |
+| `completed` | The tests pass, including the isolation test. |
+
+### Replay live Codex delegation
+
+Use an authenticated Codex CLI session with available usage. Launch it in the baseline worktree, review the project's hook configuration, and approve project and hook trust when prompted. The `analyst`, `implementer`, and `reviewer` roles and the `banking-ui` and `verify-demo` skills are included in the checkout. Follow the plain-language prompts and human review steps in the [15-minute walkthrough](docs/Walkthrough.md).
+
+### Run the full ticket workflow
+
+Install the [Matt Pocock skills for Codex](https://github.com/mattpocock/skills#installation-30-second-setup). The workflow uses `grill-with-docs` (which calls `grilling` and `domain-modeling`), `to-spec`, `to-tickets`, `implement`, `tdd`, and `code-review`. Include `implement-spec` for whole-spec coordination. The [tracker and triage configuration](docs/agents/issue-tracker.md) is already in the repo.
+
+Use Orca for the worker tabs and worktrees described in the [handoff](HANDOFF.md#worktree-workflow). Publishing and closing tickets require an authenticated GitHub CLI (`gh`) and write access to the configured tracker. Verify the target with `gh repo view` before publishing.
+
 ## Codebase map
 
 | Area | Where to look |

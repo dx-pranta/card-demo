@@ -88,6 +88,11 @@ The bank, brand standards and card details are fictional. State resets on reload
 - The lead reviewed the diff and ran the smoke test three times in the child worktree. All three runs passed. The lead fast-forwarded `main` to the reviewed commit and reran the test on `main`, where it passed again.
 - On `main` with Node 24, `npm ci`, all 25 Vitest tests, typecheck, lint, and the production build also passed. The install reported three development-dependency advisories. `npm audit --omit=dev` reported zero production advisories.
 
+## Interviewer replay verification
+
+- On Node 24.14.0, installed each tag’s lockfile with `npm ci --no-audit --no-fund` in its own temporary worktree and ran `npm test`. `baseline` passed one test and `completed` passed four. The isolation test failed at `red` because the named Freeze button was missing and at `seeded-defect` because Travel debit showed Frozen instead of Active.
+- Verified the local links in the README replay section. On `main` at `1687ee6` with the documentation changes in the working tree, typecheck, lint, all 27 tests, and the production build passed. Interviewer repository access and live Codex delegation remain open.
+
 ## Submission draft
 
 Hi [name],
@@ -139,6 +144,8 @@ Verified that analyst, implementer, and reviewer parse as TOML and retain inheri
 
 ## Activity filter verification
 
+Published [spec #7](https://github.com/dx-pranta/card-demo/issues/7) for filtering Activity by debit card and verified that it is open with the `ready-for-agent` label. Typecheck, lint, all 27 tests, and the production build passed on Node 24 after publication. Feature verification is pending implementation.
+
 [Issue #3](https://github.com/dx-pranta/card-demo/issues/3) was implemented in the Orca worktree `activity-filter-3` on `ticket/3-activity-filter`. The worker's app and test commit is `11add2f`. The focused App test initially failed because the filter group was missing, then all 10 App tests passed.
 
 On the ticket worktree with the glossary and customer-site spec changes present, `npm run typecheck`, `npm run lint`, `npm test` (26 tests), and `npm run build` passed. In Chromium at 1440 px and 390 px, open Activity, follow Manage cards, freeze Everyday debit, then reopen Activity. Tab to All changes and use Right Arrow to select Frozen and then Unfrozen. The focus outline was visible, the freeze appeared under Frozen, the no-matches message appeared under Unfrozen, and the page fit the viewport.
@@ -146,6 +153,12 @@ On the ticket worktree with the glossary and customer-site spec changes present,
 The operator approved integration. The lead fast-forwarded `feature/add-filter` to `2229336` and reran typecheck, lint, all 26 Vitest tests, the production build, and all three Chromium smoke tests successfully. Orca removed the clean ticket worktree and retained the branch. The pending-update scenario belongs to [issue #4](https://github.com/dx-pranta/card-demo/issues/4). Live screen-reader speech was not checked.
 
 Independent standards and spec reviews found no blocking issues. The review noted that the three options fit on one line at the standard 390 px viewport. The group wraps when the available width requires it, consistent with the approved plan to prevent horizontal scrolling. The standards reviewer also ran all three existing Chromium smoke tests successfully. Native arrow-key selection was verified in Chromium because the rendered-app test uses Tab and clicks.
+
+### Activity card filter review
+
+- In Orca worktree `activity-card-filter-8`, the rendered-app test at `a30cf21` completed the card updates and failed on the missing **Filter by card** combobox. The same scenario passed at `62e1c04`.
+- On Node 24.14.0, typecheck, lint, 30 Vitest tests, the production build, and five Chromium tests passed on the clean ticket branch. The independent spec reviewer reproduced the expected red failure and verified keyboard operation and layout at 1280 px and 390 px. The standards review found no required fixes. Live screen-reader output remains unverified.
+- The operator tested and approved [ticket #8](https://github.com/dx-pranta/card-demo/issues/8). Local `main` fast-forwarded to `62e1c04`. Typecheck, lint, all 30 Vitest tests, the production build, and all five Chromium tests passed again on `main` with Node 24.14.0. Orca removed the clean ticket worktree after integration. GitHub publication and issue closeout are pending.
 
 ### Live updates under an active Activity filter
 

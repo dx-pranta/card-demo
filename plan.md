@@ -59,6 +59,8 @@ The Matt Pocock skills use [GitHub Issues](docs/agents/issue-tracker.md) and the
 
 ## Activity filters
 
+[Spec #7](https://github.com/dx-pranta/card-demo/issues/7) defines filtering Activity by debit card alongside change type. After operator approval, [ticket #8](https://github.com/dx-pranta/card-demo/issues/8) was integrated and verified on local `main` at `62e1c04`. The Orca worktree was removed. GitHub publication and issue closeout are pending. See [verification evidence](docs/Handover.md#activity-card-filter-review).
+
 [Issue #3](https://github.com/dx-pranta/card-demo/issues/3) is integrated and verified on `feature/add-filter`. [Issue #4](https://github.com/dx-pranta/card-demo/issues/4) is integrated and verified on `feature/add-filter`. See [live-update verification](docs/Handover.md#live-updates-under-an-active-activity-filter). See [Activity filter verification](docs/Handover.md#activity-filter-verification).
 
 [Ticket #6](https://github.com/dx-pranta/card-demo/issues/6) and its parent spec #5 are closed as completed after verification and publication on GitHub main. Commit `1e2f6b5` separates the route pages and groups the card components, and `5a20878` addresses the interface review. See [verification for ticket #6](docs/Handover.md#ticket-6-react-pages-and-components).
