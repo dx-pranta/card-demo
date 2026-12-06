@@ -18,6 +18,8 @@ Skills guide the steps. Select a local Codex role explicitly when delegating par
 2. **Ready for operator review.** Each worker commits its scoped changes and reports the ticket, branch, commit, and check results. The lead reviews the diff against the acceptance criteria, resolves findings, and presents the commit, verification results, and any open issues to the operator. Keep the worktree available while awaiting approval or requested revisions.
 3. **Done.** After the operator approves integration, the lead integrates the reviewed changes and reruns the relevant checks on the target branch. Confirm all worker commits are accounted for on the target, including equivalent changes if commits were cherry-picked or squashed, and that the worker worktree is clean. Remove the worktree through Orca without forcing removal. Keep the branch unless branch deletion was separately requested. Report the integrated commit and cleanup result.
 
+4. **Close the GitHub ticket.** Once the approved work is verified and available on the intended GitHub target branch, the lead records the integrated commit and verification in the issue and closes it as completed. If publication is pending, leave the issue open and report why. Close a parent spec only after all its tickets and the full spec are verified. Follow the [tracker closeout procedure](docs/agents/issue-tracker.md#close-completed-work).
+
 Keep the worktree open if integration or verification fails, the worktree has pending changes, or Orca cannot safely remove it. Report the blocker and leave the work available for follow-up. Cleanup belongs to the lead after integration verification.
 
 ## Local Codex roles

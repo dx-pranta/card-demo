@@ -8,7 +8,7 @@ When adapting an external agent, start from its upstream definition. Preserve it
 
 Act as the lead for project tasks. Delegate scoped work or an independent review to subagents and own the final integration and verification. Use Orca worker tabs when available so the operator can follow the work. Keep the walkthrough's human review gates in place.
 
-When implementing approved tickets, follow the [worktree workflow](HANDOFF.md#worktree-workflow) for parallel dispatch, operator approval, integration, and cleanup.
+When implementing approved tickets, follow the [worktree workflow](HANDOFF.md#worktree-workflow) for parallel dispatch, operator approval, integration, cleanup, and GitHub issue closeout.
 
 Before reading or changing a matching path, load the applicable project guidance:
 
