@@ -159,6 +159,8 @@ After operator approval, the lead fast-forwarded `feature/add-filter` to `2228aa
 
 Reviewed `99a7630..5a20878` on `dx-pranta/react-layout-6`. Commit `1e2f6b5` gives Overview, Cards, and Activity their own page modules, moves CardPanel and the shared CardStatusBadge into the components directory, and updates the README links. The 11 targeted rendered-app tests passed at that commit. The independent spec review found that both commits meet ticket #6 and the approved follow-up. The standards review identified a missing ticket status in the plan, now recorded there.
 
+After operator approval, the lead fast-forwarded local main to `a43b662`. On Node 24.14.0, typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium tests passed. Orca removed the clean ticket worktree and retained its branch.
+
 ### Customer interface review fixes
 
 On the react-layout-6 worktree, the follow-up to `1e2f6b5` gives the unstyled Activity history an explicit list role, marks the card-face brand as non-translatable, and applies the existing touch styles to both the Activity radio and its label. Typecheck, lint, all 27 Vitest tests, the production build, and all three Chromium journeys passed. Live Safari VoiceOver list announcements and physical-device tap feedback remain unverified.
